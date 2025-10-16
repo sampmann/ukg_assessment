@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Architecture Assessment Interview Guide - 15 Comprehensive Categories</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1a202c;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.05) 0%, transparent 50%),
+                linear-gradient(135deg, #f8fafc 0%, #f1f5f9 25%, #e2e8f0 50%, #cbd5e1 100%);
+            background-attachment: fixed;
+            padding: 24px;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.9) 100%);
+            border-radius: 20px;
+            box-shadow:
+                0 25px 50px -12px rgba(0, 0, 0, 0.1),
+                0 10px 10px -5px rgba(0, 0, 0, 0.04),
+                0 0 0 1px rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            padding: 48px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            border-radius: 20px 20px 0 0;
+        }
+
+        .header h1 {
+            font-size: 3.25em;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+        }
+
+        .header .subtitle {
+            font-size: 1.25em;
+            color: #64748b;
+            margin-bottom: 32px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.5;
+        }
+
+        .header-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 32px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.75em;
+            font-weight: 800;
+            color: #667eea;
+            display: block;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 4px;
+        }
+
+        /* Tabbed Interface for 15 Categories */
+        .tab-container {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.9) 100%);
+            border-radius: 16px;
+            box-shadow:
+                0 10px 15px -3px rgba(0, 0, 0, 0.1),
+                0 4px 6px -2px rgba(0, 0, 0, 0.05),
+                0 0 0 1px rgba(255, 255, 255, 0.8);
+            margin-bottom: 40px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .tab-navigation {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.95) 0%, rgba(51, 65, 85, 0.9) 100%);
+            border-bottom: 2px solid rgba(148, 163, 184, 0.3);
+            display: flex;
+            overflow-x: auto;
+            padding: 8px;
+            gap: 2px;
+        }
+
+        .tab-button {
+            background: rgba(51, 65, 85, 0.6);
+            border: none;
+            padding: 12px 16px;
+            cursor: pointer;
+            font-size: 0.8em;
+            font-weight: 500;
+            color: #94a3b8;
+            border-radius: 8px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            white-space: nowrap;
+            position: relative;
+            min-width: 120px;
+        }
+
+        .tab-button:hover {
+            background: rgba(71, 85, 105, 0.8);
+            color: #e2e8f0;
+            transform: translateY(-1px);
+        }
+
+        .tab-button.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .tab-content {
+            display: none;
+            padding: 32px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Enhanced Question Structure */
+        .interview-section {
+            margin-bottom: 40px;
+        }
+
+        .section-objective {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(139, 92, 246, 0.05) 100%);
+            border-left: 4px solid #8b5cf6;
+            padding: 20px 24px;
+            margin-bottom: 32px;
+            border-radius: 8px;
+            box-shadow: inset 0 1px 0 rgba(168, 85, 247, 0.1);
+        }
+
+        .section-objective h4 {
+            color: #7c3aed;
+            margin-bottom: 12px;
+            font-size: 1.125em;
+            font-weight: 600;
+        }
+
+        .question-block {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 12px;
+            margin-bottom: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease;
+        }
+
+        .question-block:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .question-header {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(51, 65, 85, 0.6) 100%);
+            color: white;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .question-number {
+            background: rgba(139, 92, 246, 0.8);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+
+        .question-title {
+            font-size: 1.1em;
+            font-weight: 600;
+            flex: 1;
+            margin-left: 16px;
+        }
+
+        .question-details {
+            padding: 24px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .detail-box {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 8px;
+            padding: 16px;
+            border: 2px solid;
+            transition: all 0.2s ease;
+        }
+
+        .detail-box:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .follow-up {
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .probe {
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+
+        .architectural-focus {
+            border-color: rgba(139, 92, 246, 0.3);
+        }
+
+        .metrics-journey {
+            border-color: rgba(245, 158, 11, 0.3);
+        }
+
+        .deep-dive {
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+
+        .detail-label {
+            font-weight: 600;
+            font-size: 0.85em;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .detail-text {
+            font-size: 0.95em;
+            line-height: 1.6;
+            color: #374151;
+            margin: 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                padding: 16px;
+                font-size: 14px;
+            }
+
+            .container {
+                padding: 0 16px;
+            }
+
+            .header {
+                padding: 24px 20px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .hero {
+                padding: 40px 0 60px;
+            }
+
+            .hero h1 {
+                font-size: 2.5em;
+            }
+
+            .hero-stats {
+                gap: 40px;
+            }
+
+            .question-details {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .objectives-grid,
+            .setup-grid,
+            .guidelines-grid,
+            .capabilities-grid,
+            .pathways-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .section {
+                padding: 20px 16px;
+                margin-bottom: 20px;
+            }
+
+            .section-header {
+                padding: 20px;
+            }
+
+            .question {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-stats {
+                flex-direction: column;
+                gap: 24px;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .hero h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Enhanced Header -->
+        <header class="header">
+            <h1>Data Architecture Assessment Interview Guide</h1>
+            <p class="subtitle">Comprehensive 15-Category Evaluation Framework for Enterprise Data Platform Readiness</p>
+
+            <div class="header-stats">
+                <div class="stat">
+                    <span class="stat-value">15</span>
+                    <span class="stat-label">Assessment Categories</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">100+</span>
+                    <span class="stat-label">Detailed Questions</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">360°</span>
+                    <span class="stat-label">Platform Coverage</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Tabbed Interface -->
+        <div class="tab-container">
+            <div class="tab-navigation">
+                <button class="tab-button active" onclick="showTab('overview')">📋 Overview</button>
+                <button class="tab-button" onclick="showTab('architecture')">🏗️ Architecture</button>
+                <button class="tab-button" onclick="showTab('sources')">🔌 Data Sources</button>
+                <button class="tab-button" onclick="showTab('semantic')">🧠 Semantic Layer</button>
+                <button class="tab-button" onclick="showTab('catalog')">📚 Data Catalog</button>
+                <button class="tab-button" onclick="showTab('entity')">🔗 Entity Resolution</button>
+                <button class="tab-button" onclick="showTab('quality')">✅ Data Quality</button>
+                <button class="tab-button" onclick="showTab('elt')">⚙️ ELT/ETL</button>
+                <button class="tab-button" onclick="showTab('scalability')">📈 Scalability</button>
+                <button class="tab-button" onclick="showTab('experience')">👥 User Experience</button>
+                <button class="tab-button" onclick="showTab('security')">🔒 Security</button>
+                <button class="tab-button" onclick="showTab('technology')">💻 Technology Stack</button>
+                <button class="tab-button" onclick="showTab('organization')">🏢 Organization</button>
+                <button class="tab-button" onclick="showTab('future')">🔮 Future State</button>
+                <button class="tab-button" onclick="showTab('risk')">⚠️ Risk Management</button>
+                <button class="tab-button" onclick="showTab('closing')">🎯 Closing</button>
+            </div>
+
+            <!-- Overview Tab -->
+            <div id="overview" class="tab-content active">
+                <div class="interview-section">
+                    <div class="section-objective">
+                        <h4>Assessment Overview</h4>
+                        <p>Comprehensive evaluation of data architecture across 15 critical dimensions with detailed questions focused on SaaS metrics implementation and business outcomes.</p>
+                    </div>
+
+                    <div class="question-block">
+                        <div class="question-header">
+                            <div class="question-number">Overview</div>
+                            <div class="question-title">Interview Framework & Methodology</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-box follow-up">
+                                <div class="detail-label">Assessment Scope</div>
+                                <div class="detail-text">15 comprehensive categories covering architecture, governance, operations, and user experience aspects of enterprise data platforms.</div>
+                            </div>
+                            <div class="detail-box probe">
+                                <div class="detail-label">Interview Duration</div>
+                                <div class="detail-text">90-120 minutes per category, with flexibility for deep-dive technical discussions and demonstrations.</div>
+                            </div>
+                            <div class="detail-box architectural-focus">
+                                <div class="detail-label">Technical Coverage</div>
+                                <div class="detail-text">From raw data sources through transformation pipelines to final metric consumption and governance.</div>
+                            </div>
+                            <div class="detail-box metrics-journey">
+                                <div class="detail-label">Metrics Focus</div>
+                                <div class="detail-text">Every question traces the journey from business metrics back to underlying data architecture and platform capabilities.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Architecture Tab -->
+            <div id="architecture" class="tab-content">
+                <div class="interview-section">
+                    <div class="section-objective">
+                        <h4>Logical Architecture & Overall Design Assessment</h4>
+                        <p>Understanding the foundational data architecture design and how it supports the complete metrics journey from source systems to consumption.</p>
+                    </div>
+
+                    <div class="question-block">
+                        <div class="question-header">
+                            <div class="question-number">Q1.1</div>
+                            <div class="question-title">Current State Architecture Walkthrough</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-box follow-up">
+                                <div class="detail-label">Follow-up</div>
+                                <div class="detail-text">Can you provide architecture diagrams showing data flow from source systems to metrics consumption?</div>
+                            </div>
+                            <div class="detail-box probe">
+                                <div class="detail-label">Deep Dive Probe</div>
+                                <div class="detail-text">How do specific SaaS metrics like ARR, NRR, and CAC flow through each architectural layer? Walk me through a concrete example.</div>
+                            </div>
+                            <div class="detail-box architectural-focus">
+                                <div class="detail-label">Architectural Focus</div>
+                                <div class="detail-text">Assessing completeness of data flow documentation and architectural layer separation (raw → staging → curated → semantic → consumption).</div>
+                            </div>
+                            <div class="detail-box metrics-journey">
+                                <div class="detail-label">Metrics Journey Mapping</div>
+                                <div class="detail-text">Customer contract data → normalized events → customer-level aggregations → ARR calculation → executive dashboard consumption.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <div class="question-header">
+                            <div class="question-number">Q1.2</div>
+                            <div class="question-title">Data Architecture Principles & Standards</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-box follow-up">
+                                <div class="detail-label">Follow-up</div>
+                                <div class="detail-text">Who owns architecture decisions and how are they communicated across teams?</div>
+                            </div>
+                            <div class="detail-box probe">
+                                <div class="detail-label">Deep Dive Probe</div>
+                                <div class="detail-text">What architectural principles ensure consistent metric calculations whether accessed through finance dashboards or sales reports?</div>
+                            </div>
+                            <div class="detail-box architectural-focus">
+                                <div class="detail-label">Architectural Focus</div>
+                                <div class="detail-text">Documentation standards for data models, transformation logic, and metric calculation rules.</div>
+                            </div>
+                            <div class="detail-box metrics-journey">
+                                <div class="detail-label">Metrics Journey Mapping</div>
+                                <div class="detail-text">Single source of truth for customer definitions → consistent ARR calculation across all reporting interfaces.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Sources Tab -->
+            <div id="sources" class="tab-content">
+                <div class="interview-section">
+                    <div class="section-objective">
+                        <h4>Critical Data Sources Management</h4>
+                        <p>Comprehensive evaluation of source systems that feed SaaS metrics and their impact on data quality and reliability.</p>
+                    </div>
+
+                    <div class="question-block">
+                        <div class="question-header">
+                            <div class="question-number">Q2.1</div>
+                            <div class="question-title">Source System Inventory & Criticality Assessment</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-box follow-up">
+                                <div class="detail-label">Follow-up</div>
+                                <div class="detail-text">Which source systems are most critical for revenue metrics (ARR, NRR, MRR)?</div>
+                            </div>
+                            <div class="detail-box probe">
+                                <div class="detail-label">Deep Dive Probe</div>
+                                <div class="detail-text">For each critical system, what specific data objects do you extract and which metrics do they enable?</div>
+                            </div>
+                            <div class="detail-box architectural-focus">
+                                <div class="detail-label">Architectural Focus</div>
+                                <div class="detail-text">Complete source system inventory, data extraction patterns, and criticality mapping to business metrics.</div>
+                            </div>
+                            <div class="detail-box metrics-journey">
+                                <div class="detail-label">Metrics Journey Mapping</div>
+                                <div class="detail-text">CRM customer data → contract events → revenue recognition → ARR calculation → financial reporting.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <div class="question-header">
+                            <div class="question-number">Q2.2</div>
+                            <div class="question-title">Source System SLA Management & Reliability</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-box follow-up">
+                                <div class="detail-label">Follow-up</div>
+                                <div class="detail-text">What happens when a source system changes schema or experiences downtime?</div>
+                            </div>
+                            <div class="detail-box probe">
+                                <div class="detail-label">Deep Dive Probe</div>
+                                <div class="detail-text">How does source system reliability impact metric accuracy and freshness for time-sensitive business decisions?</div>
+                            </div>
+                            <div class="detail-box architectural-focus">
+                                <div class="detail-label">Architectural Focus</div>
+                                <div class="detail-text">Source system reliability monitoring, change management processes, and impact assessment on downstream metrics.</div>
+                            </div>
+                            <div class="detail-box metrics-journey">
+                                <div class="detail-label">Metrics Journey Mapping</div>
+                                <div class="detail-text">Source system downtime → delayed data ingestion → stale metrics → delayed business decisions.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Semantic Layer Tab -->
+            <div id="semantic" class="tab-content">
+                <div class="interview-section">
+                    <div class="section-objective">
+                        <h4>Semantic Layer & Metrics Standardization</h4>
+                        <p>Evaluation of semantic modeling, business logic implementation, and metric definition consistency across the organization.</p>
+                    </div>
+
+                    <div class="question-block">
+                        <div class="question-header">
+                            <div class="question-number">Q3.1</div>
+                            <div class="question-title">Semantic Modeling & Business Logic Implementation</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-box follow-up">
+                                <div class="detail-label">Follow-up</div>
+                                <div class="detail-text">How do you ensure consistent calculation of complex metrics like Customer Lifetime Value (CLV) across different business contexts?</div>
+                            </div>
+                            <div class="detail-box probe">
+                                <div class="detail-label">Deep Dive Probe</div>
+                                <div class="detail-text">What semantic modeling approach supports both operational metrics (daily active users) and strategic metrics (cohort retention analysis)?</div>
+                            </div>
+                            <div class="detail-box architectural-focus">
+                                <div class="detail-label">Architectural Focus</div>
+                                <div class="detail-text">Semantic layer design, business logic abstraction, and metric calculation governance.</div>
+                            </div>
+                            <div class="detail-box metrics-journey">
+                                <div class="detail-label">Metrics Journey Mapping</div>
+                                <div class="detail-text">Business requirements → semantic model design → calculation logic → validated metrics → trusted business decisions.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <div class="question-header">
+                            <div class="question-number">Q3.2</div>
+                            <div class="question-title">Metric Definition Governance & Standardization</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-box follow-up">
+                                <div class="detail-label">Follow-up</div>
+                                <div class="detail-text">Who owns the authoritative definition of "Customer Acquisition Cost" and how is it enforced across teams?</div>
+                            </div>
+                            <div class="detail-box probe">
+                                <div class="detail-label">Deep Dive Probe</div>
+                                <div class="detail-text">How do you handle metric definition changes and ensure backward compatibility for historical analysis?</div>
+                            </div>
+                            <div class="detail-box architectural-focus">
+                                <div class="detail-label">Architectural Focus</div>
+                                <div class="detail-text">Metric definition governance, change management, and cross-team standardization processes.</div>
+                            </div>
+                            <div class="detail-box metrics-journey">
+                                <div class="detail-label">Metrics Journey Mapping</div>
+                                <div class="detail-text">Metric definition → calculation implementation → validation → stakeholder approval → production deployment.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Catalog Tab -->
+            <div id="catalog" class="tab-content">
+                <div class="interview-section">
+                    <div class="section-objective">
+                        <h4>Data Catalog & Discovery Capabilities</h4>
+                        <p>Assessment of data discovery, cataloging, and metadata management systems that enable self-service analytics and data governance.</p>
+                    </div>
+
+                    <div class="question-block">
+                        <div class="question-header">
+                            <div class="question-number">Q4.1</div>
+                            <div class="question-title">Data Catalog Implementation & Metadata Management</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-box follow-up">
+                                <div class="detail-label">Follow-up</div>
+                                <div class="detail-text">How do business users discover and understand available data for creating custom metrics and reports?</div>
+                            </div>
+                            <div class="detail-box probe">
+                                <div class="detail-label">Deep Dive Probe</div>
+                                <div class="detail-text">What metadata enrichment processes ensure business context is captured for technical data assets?</div>
+                            </div>
+                            <div class="detail-box architectural-focus">
+                                <div class="detail-label">Architectural Focus</div>
+                                <div class="detail-text">Data catalog architecture, metadata extraction automation, and business glossary implementation.</div>
+                            </div>
+                            <div class="detail-box metrics-journey">
+                                <div class="detail-label">Metrics Journey Mapping</div>
+                                <div class="detail-text">Data asset discovery → business context understanding → metric creation → self-service analytics enablement.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <div class="question-header">
+                            <div class="question-number">Q4.2</div>
+                            <div class="question-title">Data Lineage & Impact Analysis</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-box follow-up">
+                                <div class="detail-label">Follow-up</div>
+                                <div class="detail-text">How do you trace the complete journey of a metric from source data to final consumption?</div>
+                            </div>
+                            <div class="detail-box probe">
+                                <div class="detail-label">Deep Dive Probe</div>
+                                <div class="detail-text">What impact analysis capabilities exist to assess changes to source systems or calculation logic?</div>
+                            </div>
+                            <div class="detail-box architectural-focus">
+                                <div class="detail-label">Architectural Focus</div>
+                                <div class="detail-text">Data lineage tracking, impact analysis automation, and change propagation assessment.</div>
+                            </div>
+                            <div class="detail-box metrics-journey">
+                                <div class="detail-label">Metrics Journey Mapping</div>
+                                <div class="detail-text">Source field → transformation logic → calculation engine → metric output → downstream consumption.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Entity Resolution Tab -->
+            <div id="entity" class="tab-content">
+                <div class="interview-section">
+                    <div class="section-objective">
+                        <h4>Entity Resolution & Master Data Management</h4>
+                        <p>Evaluation of customer, account, and entity resolution capabilities that ensure data consistency across the platform.</p>
+                    </div>
+
+                    <div class="question-block">
+                        <div class="question-header">
+                            <div class="question-number">Q5.1</div>
+                            <div class="question-title">Customer Entity Resolution & Identity Management</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-box follow-up">
+                                <div class="detail-label">Follow-up</div>
+                                <div class="detail-text">How do you handle customer data from multiple sources (CRM, billing, support) to create unified customer profiles?</div>
+                            </div>
+                            <div class="detail-box probe">
+                                <div class="detail-label">Deep Dive Probe</div>
+                                <div class="detail-text">What matching algorithms and confidence scoring ensure accurate customer identification across systems?</div>
+                            </div>
+                            <div class="detail-box architectural-focus">
+                                <div class="detail-label">Architectural Focus</div>
+                                <div class="detail-text">Entity resolution architecture, identity matching algorithms, and master data management processes.</div>
+                            </div>
+                            <div class="detail-box metrics-journey">
+                                <div class="detail-label">Metrics Journey Mapping</div>
+                                <div class="detail-text">Customer data → identity resolution → unified profile → consistent metrics → cross-system analytics.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <div class="question-header">
+                            <div class="question-number">Q5.2</div>
+                            <div class="question-title">Cross-System Data Reconciliation</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-box follow-up">
+                                <div class="detail-label">Follow-up</div>
+                                <div class="detail-text">How do you ensure customer counts are consistent between CRM, billing, and analytics systems?</div>
+                            </div>
+                            <div class="detail-box probe">
+                                <div class="detail-label">Deep Dive Probe</div>
+                                <div class="detail-text">What reconciliation processes identify and resolve data inconsistencies across source systems?</div>
+                            </div>
+                            <div class="detail-box architectural-focus">
+                                <div class="detail-label">Architectural Focus</div>
+                                <div class="detail-text">Data reconciliation frameworks, conflict resolution processes, and consistency validation.</div>
+                            </div>
+                            <div class="detail-box metrics-journey">
+                                <div class="detail-label">Metrics Journey Mapping</div>
+                                <div class="detail-text">Multiple data sources → reconciliation rules → consistent entities → reliable metrics → trusted reporting.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Quality Tab -->
+            <div id="quality" class="tab-content">
+                <div class="interview-section">
+                    <div class="section-objective">
+                        <h4>Data Quality & Monitoring Framework</h4>
+                        <p>Assessment of data quality processes, monitoring capabilities, and quality assurance for critical business metrics.</p>
+                    </div>
+
+                    <div class="question-block">
+                        <div class="question-header">
+                            <div class="question-number">Q6.1</div>
+                            <div class="question-title">Data Quality Rules & Validation Framework</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-box follow-up">
+                                <div class="detail-label">Follow-up</div>
+                                <div class="detail-text">What data quality rules ensure revenue data accuracy before ARR calculations?</div>
+                            </div>
+                            <div class="detail-box probe">
+                                <div class="detail-label">Deep Dive Probe</div>
+                                <div class="detail-text">How do you validate data completeness and accuracy for customer lifecycle metrics?</div>
+                            </div>
+                            <div class="detail-box architectural-focus">
+                                <div class="detail-label">Architectural Focus</div>
+                                <div class="detail-text">Automated data quality validation, rule engines, and quality scoring frameworks.</div>
+                            </div>
+                            <div class="detail-box metrics-journey">
+                                <div class="detail-label">Metrics Journey Mapping</div>
+                                <div class="detail-text">Data ingestion → quality validation → error correction → clean data → accurate metrics.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <div class="question-header">
+                            <div class="question-number">Q6.2</div>
+                            <div class="question-title">Data Quality Monitoring & Alerting</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-box follow-up">
+                                <div class="detail-label">Follow-up</div>
+                                <div class="detail-text">How do you monitor data quality for metrics that affect executive decision-making?</div>
+                            </div>
+                            <div class="detail-box probe">
+                                <div class="detail-label">Deep Dive Probe</div>
+                                <div class="detail-text">What alerting mechanisms notify stakeholders of data quality issues that could impact business metrics?</div>
+                            </div>
+                            <div class="detail-box architectural-focus">
+                                <div class="detail-label">Architectural Focus</div>
+                                <div class="detail-text">Real-time monitoring, alerting systems, and automated quality issue resolution.</div>
+                            </div>
+                            <div class="detail-box metrics-journey">
+                                <div class="detail-label">Metrics Journey Mapping</div>
+                                <div class="detail-text">Quality monitoring → issue detection → automated alerts → stakeholder notification → quality restoration.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ELT/ETL Tab -->
+            <div id="elt" class="tab-content">
+                <div class="interview-section">
+                    <div class="section-objective">
+                        <h4>ELT/ETL Standards & Practices</h4>
+                        <p>Evaluation of data transformation processes, pipeline reliability, and operational excellence in data processing.</p>
+                    </div>
+
+                    <div class="question-block">
+                        <div class="question-header">
+                            <div class="question-number">Q7.1</div>
+                            <div class="question-title">Data Pipeline Architecture & Standards</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-box follow-up">
+                                <div class="detail-label">Follow-up</div>
+                                <div class="detail-text">How do you ensure ETL pipelines can handle peak loads during month-end financial reporting?</div>
+                            </div>
+                            <div class="detail-box probe">
+                                <div class="detail-label">Deep Dive Probe</div>
+                                <div class="detail-text">What architectural patterns support both batch and real-time processing for different metric types?</div>
+                            </div>
+                            <div class="detail-box architectural-focus">
+                                <div class="detail-label">Architectural Focus</div>
+                                <div class="detail-text">Pipeline scalability, error handling, monitoring, and operational standards.</div>
+                            </div>
+                            <div class="detail-box metrics-journey">
+                                <div class="detail-label">Metrics Journey Mapping</div>
+                                <div class="detail-text">Source data → transformation pipeline → quality validation → metric calculation → consumption.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <div class="question-header">
+                            <div class="question-number">Q7.2</div>
+                            <div class="question-title">Pipeline Testing & Deployment Practices</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-box follow-up">
+                                <div class="detail-label">Follow-up</div>
+                                <div class="detail-text">How do you test metric calculation changes before deployment to production?</div>
+                            </div>
+                            <div class="detail-box probe">
+                                <div class="detail-label">Deep Dive Probe</div>
+                                <div class="detail-text">What CI/CD practices ensure reliable deployment of data pipeline changes?</div>
+                            </div>
+                            <div class="detail-box architectural-focus">
+                                <div class="detail-label">Architectural Focus</div>
+                                <div class="detail-text">Automated testing frameworks, deployment pipelines, and rollback capabilities.</div>
+                            </div>
+                            <div class="detail-box metrics-journey">
+                                <div class="detail-label">Metrics Journey Mapping</div>
+                                <div class="detail-text">Code changes → automated testing → staging validation → production deployment → metric verification.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scalability Tab -->
+            <div id="scalability" class="tab-content">
+                <div class="interview-section">
+                    <div class="section-objective">
+                        <h4>Scalability & Performance Optimization</h4>
+                        <p>Assessment of platform performance, scalability planning, and optimization strategies for growing data volumes and user demands.</p>
+                    </div>
+
+                    <div class="question-block">
+                        <div class="question-header">
+                            <div class="question-number">Q8.1</div>
+                            <div class="question-title">Performance Monitoring & Optimization</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-box follow-up">
+                                <div class="detail-label">Follow-up</div>
+                                <div class="detail-text">How do you ensure query performance for complex cohort analysis during peak reporting periods?</div>
+                            </div>
+                            <div class="detail-box probe">
+                                <div class="detail-label">Deep Dive Probe</div>
+                                <div class="detail-text">What optimization techniques maintain sub-second response times for executive dashboards?</div>
+                            </div>
+                            <div class="detail-box architectural-focus">
+                                <div class="detail-label">Architectural Focus</div>
+                                <div class="detail-text">Query optimization, caching strategies, and performance monitoring frameworks.</div>
+                            </div>
+                            <div class="detail-box metrics-journey">
+                                <div class="detail-label">Metrics Journey Mapping</div>
+                                <div class="detail-text">User query → query optimization → cached results → fast dashboard response → executive decision-making.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <div class="question-header">
+                            <div class="question-number">Q8.2</div>
+                            <div class="question-title">Scalability Planning & Capacity Management</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-box follow-up">
+                                <div class="detail-label">Follow-up</div>
+                                <div class="detail-text">How do you plan for data volume growth while maintaining metric calculation performance?</div>
+                            </div>
+                            <div class="detail-box probe">
+                                <div class="detail-label">Deep Dive Probe</div>
+                                <div class="detail-text">What capacity planning models ensure platform performance during business expansion?</div>
+                            </div>
+                            <div class="detail-box architectural-focus">
+                                <div class="detail-label">Architectural Focus</div>
+                                <div class="detail-text">Capacity planning, performance modeling, and scalability architecture design.</div>
+                            </div>
+                            <div class="detail-box metrics-journey">
+                                <div class="detail-label">Metrics Journey Mapping</div>
+                                <div class="detail-text">Business growth projections → capacity modeling → infrastructure scaling → performance validation → sustained user experience.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Experience Tab -->
+            <div id="experience" class="tab-content">
+                <div class="interview-section">
+                    <div class="section-objective">
+                        <h4>Business User Experience & Adoption</h4>
+                        <p>Evaluation of user interface design, self-service capabilities, and overall user satisfaction with the data platform.</p>
+                    </div>
+
+                    <div class="question-block">
+                        <div class="question-header">
+                            <div class="question-number">Q9.1</div>
+                            <div class="question-title">Self-Service Analytics Capabilities</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-box follow-up">
+                                <div class="detail-label">Follow-up</div>
+                                <div class="detail-text">How do non-technical users create custom dashboards for their specific business metrics?</div>
+                            </div>
+                            <div class="detail-box probe">
+                                <div class="detail-label">Deep Dive Probe</div>
+                                <div class="detail-text">What guided workflows help users discover and combine relevant data for their analysis needs?</div>
+                            </div>
+                            <div class="detail-box architectural-focus">
+                                <div class="detail-label">Architectural Focus</div>
+                                <div class="detail-text">Self-service platform architecture, user-friendly interfaces, and guided analytics workflows.</div>
+                            </div>
+                            <div class="detail-box metrics-journey">
+                                <div class="detail-label">Metrics Journey Mapping</div>
+                                <div class="detail-text">Business question → data discovery → guided exploration → custom analysis → actionable insights.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <div class="question-header">
+                            <div class="question-number">Q9.2</div>
+                            <div class="question-title">User Training & Enablement Programs</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-box follow-up">
+                                <div class="detail-label">Follow-up</div>
+                                <div class="detail-text">How do you measure the effectiveness of user training programs for data platform adoption?</div>
+                            </div>
+                            <div class="detail-box probe">
+                                <div class="detail-label">Deep Dive Probe</div>
+                                <div class="detail-text">What ongoing support mechanisms help users become proficient with advanced analytics features?</div>
+                            </div>
+                            <div class="detail-box architectural-focus">
+                                <div class="detail-label">Architectural Focus</div>
+                                <div class="detail-text">User enablement frameworks, training platforms, and adoption measurement systems.</div>
+                            </div>
+                            <div class="detail-box metrics-journey">
+                                <div class="detail-label">Metrics Journey Mapping</div>
+                                <div class="detail-text">User onboarding → skill development → platform proficiency → self-service capability → business value realization.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Tab -->
+            <div id="security" class="tab-content">
+                <div class="interview-section">
+                    <div class="section-objective">
+                        <h4>Security, Compliance & Governance</h4>
+                        <p>Assessment of data security, compliance frameworks, and governance processes that protect sensitive business data.</p>
+                    </div>
+
+                    <div class="question-block">
+                        <div class="question-header">
+                            <div class="question-number">Q10.1</div>
+                            <div class="question-title">Data Security & Access Controls</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-box follow-up">
+                                <div class="detail-label">Follow-up</div>
+                                <div class="detail-text">How do you ensure sensitive financial data (revenue, customer PII) is properly secured while enabling analytics?</div>
+                            </div>
+                            <div class="detail-box probe">
+                                <div class="detail-label">Deep Dive Probe</div>
+                                <div class="detail-text">What role-based access controls govern who can access different types of metrics and underlying data?</div>
+                            </div>
+                            <div class="detail-box architectural-focus">
+                                <div class="detail-label">Architectural Focus</div>
+                                <div class="detail-text">Security architecture, access control frameworks, and data protection mechanisms.</div>
+                            </div>
+                            <div class="detail-box metrics-journey">
+                                <div class="detail-label">Metrics Journey Mapping</div>
+                                <div class="detail-text">Sensitive data → security controls → authorized access → secure analytics → compliant reporting.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <div class="question-header">
+                            <div class="question-number">Q10.2</div>
+                            <div class="question-title">Compliance & Audit Trail Management</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-box follow-up">
+                                <div class="detail-label">Follow-up</div>
+                                <div class="detail-text">How do you maintain audit trails for financial metric calculations to support regulatory compliance?</div>
+                            </div>
+                            <div class="detail-box probe">
+                                <div class="detail-label">Deep Dive Probe</div>
+                                <div class="detail-text">What automated compliance monitoring ensures adherence to data governance policies?</div>
+                            </div>
+                            <div class="detail-box architectural-focus">
+                                <div class="detail-label">Architectural Focus</div>
+                                <div class="detail-text">Audit logging, compliance monitoring, and regulatory reporting capabilities.</div>
+                            </div>
+                            <div class="detail-box metrics-journey">
+                                <div class="detail-label">Metrics Journey Mapping</div>
+                                <div class="detail-text">Data access → audit logging → compliance validation → regulatory reporting → governance assurance.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technology Stack Tab -->
+            <div id="technology" class="tab-content">
+                <div class="interview-section">
+                    <div class="section-objective">
+                        <h4>Technology Stack & Integration Architecture</h4>
+                        <p>Evaluation of technology choices, integration patterns, and architectural decisions that support the data platform.</p>
+                    </div>
+
+                    <div class="question-block">
+                        <div class="question-header">
+                            <div class="question-number">Q11.1</div>
+                            <div class="question-title">Technology Selection Rationale & Future-Proofing</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-box follow-up">
+                                <div class="detail-label">Follow-up</div>
+                                <div class="detail-text">How did you evaluate and select your current data warehouse and analytics technologies?</div>
+                            </div>
+                            <div class="detail-box probe">
+                                <div class="detail-label">Deep Dive Probe</div>
+                                <div class="detail-text">What migration strategies exist for adopting new technologies while maintaining metric continuity?</div>
+                            </div>
+                            <div class="detail-box architectural-focus">
+                                <div class="detail-label">Architectural Focus</div>
+                                <div class="detail-text">Technology evaluation frameworks, migration planning, and future-proofing strategies.</div>
+                            </div>
+                            <div class="detail-box metrics-journey">
+                                <div class="detail-label">Metrics Journey Mapping</div>
+                                <div class="detail-text">Technology evaluation → migration planning → parallel operation → metric validation → full transition.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <div class="question-header">
+                            <div class="question-number">Q11.2</div>
+                            <div class="question-title">System Integration & Data Flow Architecture</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-box follow-up">
+                                <div class="detail-label">Follow-up</div>
+                                <div class="detail-text">How do you integrate new data sources while maintaining existing metric calculation reliability?</div>
+                            </div>
+                            <div class="detail-box probe">
+                                <div class="detail-label">Deep Dive Probe</div>
+                                <div class="detail-text">What integration patterns support both real-time and batch data flows for different metric types?</div>
+                            </div>
+                            <div class="detail-box architectural-focus">
+                                <div class="detail-label">Architectural Focus</div>
+                                <div class="detail-text">Integration architecture, API design, and data flow orchestration patterns.</div>
+                            </div>
+                            <div class="detail-box metrics-journey">
+                                <div class="detail-label">Metrics Journey Mapping</div>
+                                <div class="detail-text">New data source → integration testing → metric validation → production deployment → monitoring.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Organization Tab -->
+            <div id="organization" class="tab-content">
+                <div class="interview-section">
+                    <div class="section-objective">
+                        <h4>Organizational Structure & Change Management</h4>
+                        <p>Assessment of organizational design, team structures, and change management processes that support data platform success.</p>
+                    </div>
+
+                    <div class="question-block">
+                        <div class="question-header">
+                            <div class="question-number">Q12.1</div>
+                            <div class="question-title">Data Team Structure & Skill Alignment</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-box follow-up">
+                                <div class="detail-label">Follow-up</div>
+                                <div class="detail-text">How is your data engineering team organized to support both operational metrics and strategic analytics?</div>
+                            </div>
+                            <div class="detail-box probe">
+                                <div class="detail-label">Deep Dive Probe</div>
+                                <div class="detail-text">What skill development programs ensure your team can support advanced analytics and machine learning initiatives?</div>
+                            </div>
+                            <div class="detail-box architectural-focus">
+                                <div class="detail-label">Architectural Focus</div>
+                                <div class="detail-text">Team organization models, skill development frameworks, and organizational design principles.</div>
+                            </div>
+                            <div class="detail-box metrics-journey">
+                                <div class="detail-label">Metrics Journey Mapping</div>
+                                <div class="detail-text">Team capabilities → skill alignment → metric support → business value delivery → organizational learning.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <div class="question-header">
+                            <div class="question-number">Q12.2</div>
+                            <div class="question-title">Change Management & Stakeholder Communication</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-box follow-up">
+                                <div class="detail-label">Follow-up</div>
+                                <div class="detail-text">How do you communicate metric definition changes to all affected business stakeholders?</div>
+                            </div>
+                            <div class="detail-box probe">
+                                <div class="detail-label">Deep Dive Probe</div>
+                                <div class="detail-text">What change management processes minimize disruption when modifying metric calculation logic?</div>
+                            </div>
+                            <div class="detail-box architectural-focus">
+                                <div class="detail-label">Architectural Focus</div>
+                                <div class="detail-text">Change management workflows, stakeholder communication, and organizational alignment.</div>
+                            </div>
+                            <div class="detail-box metrics-journey">
+                                <div class="detail-label">Metrics Journey Mapping</div>
+                                <div class="detail-text">Change proposal → impact assessment → stakeholder approval → implementation → communication → adoption.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Future State Tab -->
+            <div id="future" class="tab-content">
+                <div class="interview-section">
+                    <div class="section-objective">
+                        <h4>Future State Planning & Strategic Direction</h4>
+                        <p>Evaluation of strategic planning, innovation roadmap, and future platform capabilities aligned with business growth.</p>
+                    </div>
+
+                    <div class="question-block">
+                        <div class="question-header">
+                            <div class="question-number">Q13.1</div>
+                            <div class="question-title">Strategic Roadmap & Innovation Planning</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-box follow-up">
+                                <div class="detail-label">Follow-up</div>
+                                <div class="detail-text">What emerging technologies are you evaluating to enhance metric calculation and analytics capabilities?</div>
+                            </div>
+                            <div class="detail-box probe">
+                                <div class="detail-label">Deep Dive Probe</div>
+                                <div class="detail-text">How do you prioritize platform investments between operational stability and innovative features?</div>
+                            </div>
+                            <div class="detail-box architectural-focus">
+                                <div class="detail-label">Architectural Focus</div>
+                                <div class="detail-text">Strategic planning frameworks, innovation roadmaps, and investment prioritization models.</div>
+                            </div>
+                            <div class="detail-box metrics-journey">
+                                <div class="detail-label">Metrics Journey Mapping</div>
+                                <div class="detail-text">Business strategy → technology evaluation → platform roadmap → capability development → business value realization.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <div class="question-header">
+                            <div class="question-number">Q13.2</div>
+                            <div class="question-title">Scalability Planning & Growth Projections</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-box follow-up">
+                                <div class="detail-label">Follow-up</div>
+                                <div class="detail-text">How do you plan for data volume growth while maintaining metric calculation performance?</div>
+                            </div>
+                            <div class="detail-box probe">
+                                <div class="detail-label">Deep Dive Probe</div>
+                                <div class="detail-text">What capacity planning models ensure platform performance during business expansion?</div>
+                            </div>
+                            <div class="detail-box architectural-focus">
+                                <div class="detail-label">Architectural Focus</div>
+                                <div class="detail-text">Capacity planning, performance modeling, and scalability architecture design.</div>
+                            </div>
+                            <div class="detail-box metrics-journey">
+                                <div class="detail-label">Metrics Journey Mapping</div>
+                                <div class="detail-text">Business growth projections → capacity modeling → infrastructure scaling → performance validation → sustained user experience.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Risk Management Tab -->
+            <div id="risk" class="tab-content">
+                <div class="interview-section">
+                    <div class="section-objective">
+                        <h4>Risk Management & Business Continuity</h4>
+                        <p>Assessment of risk identification, mitigation strategies, and business continuity planning for the data platform.</p>
+                    </div>
+
+                    <div class="question-block">
+                        <div class="question-header">
+                            <div class="question-number">Q14.1</div>
+                            <div class="question-title">Platform Risk Assessment & Mitigation</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-box follow-up">
+                                <div class="detail-label">Follow-up</div>
+                                <div class="detail-text">What are the highest-risk components of your data platform that could impact business metrics?</div>
+                            </div>
+                            <div class="detail-box probe">
+                                <div class="detail-label">Deep Dive Probe</div>
+                                <div class="detail-text">How do you quantify the business impact of platform failures on metric reliability and decision-making?</div>
+                            </div>
+                            <div class="detail-box architectural-focus">
+                                <div class="detail-label">Architectural Focus</div>
+                                <div class="detail-text">Risk assessment frameworks, impact analysis, and mitigation strategy development.</div>
+                            </div>
+                            <div class="detail-box metrics-journey">
+                                <div class="detail-label">Metrics Journey Mapping</div>
+                                <div class="detail-text">Risk identification → impact assessment → mitigation planning → monitoring → business continuity.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <div class="question-header">
+                            <div class="question-number">Q14.2</div>
+                            <div class="question-title">Disaster Recovery & Business Continuity</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-box follow-up">
+                                <div class="detail-label">Follow-up</div>
+                                <div class="detail-text">What recovery time objectives exist for critical metrics during system outages?</div>
+                            </div>
+                            <div class="detail-box probe">
+                                <div class="detail-label">Deep Dive Probe</div>
+                                <div class="detail-text">How do you ensure metric availability during planned maintenance or unexpected failures?</div>
+                            </div>
+                            <div class="detail-box architectural-focus">
+                                <div class="detail-label">Architectural Focus</div>
+                                <div class="detail-text">Disaster recovery planning, backup strategies, and business continuity frameworks.</div>
+                            </div>
+                            <div class="detail-box metrics-journey">
+                                <div class="detail-label">Metrics Journey Mapping</div>
+                                <div class="detail-text">System failure → recovery activation → data restoration → metric recalculation → business continuity.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Closing Tab -->
+            <div id="closing" class="tab-content">
+                <div class="interview-section">
+                    <div class="section-objective">
+                        <h4>Closing Assessment Questions</h4>
+                        <p>Final evaluation questions to assess overall platform maturity and identify strategic priorities.</p>
+                    </div>
+
+                    <div class="question-block">
+                        <div class="question-header">
+                            <div class="question-number">Q15.1</div>
+                            <div class="question-title">Overall Platform Maturity Assessment</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-box follow-up">
+                                <div class="detail-label">Follow-up</div>
+                                <div class="detail-text">Where does your organization fall on the data platform maturity spectrum (crawling → walking → running → flying)?</div>
+                            </div>
+                            <div class="detail-box probe">
+                                <div class="detail-label">Deep Dive Probe</div>
+                                <div class="detail-text">What specific evidence supports your current maturity level assessment?</div>
+                            </div>
+                            <div class="detail-box architectural-focus">
+                                <div class="detail-label">Architectural Focus</div>
+                                <div class="detail-text">Comprehensive maturity assessment across all platform dimensions and identification of improvement areas.</div>
+                            </div>
+                            <div class="detail-box metrics-journey">
+                                <div class="detail-label">Metrics Journey Mapping</div>
+                                <div class="detail-text">Current state assessment → gap identification → maturity roadmap → strategic improvements → enhanced business value.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <div class="question-header">
+                            <div class="question-number">Q15.2</div>
+                            <div class="question-title">Strategic Priorities & Next Steps</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-box follow-up">
+                                <div class="detail-label">Follow-up</div>
+                                <div class="detail-text">What are your top 3 strategic priorities for data platform improvement over the next 12 months?</div>
+                            </div>
+                            <div class="detail-box probe">
+                                <div class="detail-label">Deep Dive Probe</div>
+                                <div class="detail-text">How do you measure success for these strategic initiatives?</div>
+                            </div>
+                            <div class="detail-box architectural-focus">
+                                <div class="detail-label">Architectural Focus</div>
+                                <div class="detail-text">Strategic planning, prioritization frameworks, and success measurement methodologies.</div>
+                            </div>
+                            <div class="detail-box metrics-journey">
+                                <div class="detail-label">Metrics Journey Mapping</div>
+                                <div class="detail-text">Strategic priorities → implementation roadmap → success metrics → business value realization → continuous improvement.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // Tab functionality
+            function showTab(tabName) {
+                // Hide all tab contents
+                const contents = document.querySelectorAll('.tab-content');
+                contents.forEach(content => {
+                    content.classList.remove('active');
+                });
+
+                // Remove active class from all tab buttons
+                const buttons = document.querySelectorAll('.tab-button');
+                buttons.forEach(button => {
+                    button.classList.remove('active');
+                });
+
+                // Show selected tab content
+                document.getElementById(tabName).classList.add('active');
+
+                // Add active class to clicked button
+                event.target.classList.add('active');
+            }
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Add some interactive animations
+            document.addEventListener('DOMContentLoaded', function() {
+                // Fade in sections on scroll
+                const observerOptions = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                };
+
+                const observer = new IntersectionObserver(function(entries) {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }
+                    });
+                }, observerOptions);
+
+                // Observe all sections
+                document.querySelectorAll('section').forEach(section => {
+                    section.style.opacity = '0';
+                    section.style.transform = 'translateY(20px)';
+                    section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    observer.observe(section);
+                });
+            });
+        </script>
+    </body>
+</html>

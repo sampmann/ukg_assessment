@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Business Metrics Hierarchy Framework</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f6fa;
+            line-height: 1.4;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 28px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 16px;
+        }
+        
+        .personas-section {
+            background: linear-gradient(135deg, #e8f4f8 0%, #d4f1f4 100%);
+            padding: 20px 25px;
+            border-bottom: 3px solid #3498db;
+        }
+        
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .personas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+        }
+        
+        .persona-card {
+            background: white;
+            padding: 15px 10px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .persona-card:hover {
+            transform: translateY(-2px);
+            border-color: #3498db;
+            box-shadow: 0 5px 20px rgba(52,152,219,0.2);
+        }
+        
+        .persona-icon {
+            width: 32px;
+            height: 32px;
+            background: #27ae60;
+            border-radius: 50%;
+            margin: 0 auto 8px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .persona-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #2c3e50;
+            line-height: 1.2;
+        }
+        
+        .business-domains-section {
+            background: linear-gradient(135deg, #fef5e7 0%, #fdeaa7 100%);
+            padding: 20px 25px;
+            border-bottom: 3px solid #f39c12;
+        }
+        
+        .domains-overview {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+        }
+        
+        .domain-overview-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            border: 3px solid;
+            transition: all 0.3s ease;
+        }
+        
+        .domain-overview-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        
+        .domain-overview-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+        
+        .domain-overview-stats {
+            font-size: 11px;
+            color: #7f8c8d;
+            margin-bottom: 8px;
+        }
+        
+        .domain-metric-count {
+            background: #2c3e50;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: bold;
+            display: inline-block;
+        }
+        
+        .marketing-card { border-color: #e74c3c; }
+        .sales-card { border-color: #3498db; }
+        .finance-card { border-color: #f39c12; }
+        .customer-success-card { border-color: #27ae60; }
+        .product-card { border-color: #9b59b6; }
+        
+        .summary-bar {
+            background: #2c3e50;
+            color: white;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .summary-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .summary-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #3498db;
+        }
+        
+        .legend-section {
+            background: #ecf0f1;
+            padding: 20px 25px;
+            border-bottom: 3px solid #bdc3c7;
+        }
+        
+        .legend-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        
+        .north-star { background: #27ae60; }
+        .operational { background: #f39c12; }
+        .cross-domain { background: #e74c3c; }
+        .single-domain { background: #3498db; }
+        
+        .main-content {
+            padding: 30px;
+        }
+        
+        .hierarchy-level {
+            margin-bottom: 40px;
+        }
+        
+        .level-header {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px 10px 0 0;
+            font-size: 18px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .level-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        
+        .metrics-container {
+            background: white;
+            border: 2px solid #ecf0f1;
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+            padding: 20px;
+        }
+        
+        .domains-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+        }
+        
+        .domain-column {
+            background: #f8f9fa;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid #dee2e6;
+            min-height: 400px;
+        }
+        
+        .domain-header {
+            padding: 15px;
+            font-weight: 700;
+            text-align: center;
+            color: white;
+            font-size: 14px;
+        }
+        
+        .domain-marketing { background: #e74c3c; }
+        .domain-sales { background: #3498db; }
+        .domain-finance { background: #f39c12; }
+        .domain-customer-success { background: #27ae60; }
+        .domain-product { background: #9b59b6; }
+        
+        .metric-item {
+            padding: 10px;
+            margin: 8px;
+            border-radius: 8px;
+            font-size: 11px;
+            line-height: 1.3;
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .metric-item:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        .metric-north-star {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+            font-weight: 600;
+            border: 2px solid #27ae60;
+        }
+        
+        .metric-operational {
+            background: linear-gradient(135deg, #f39c12, #f1c40f);
+            color: white;
+            border: 1px solid #e67e22;
+        }
+        
+        .shared-metric {
+            border: 2px solid #e74c3c !important;
+            background: linear-gradient(135deg, #fff, #fff5f5) !important;
+            color: #2c3e50 !important;
+            font-weight: 600;
+            position: relative;
+        }
+        
+        .shared-metric::after {
+            content: "";
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: 8px;
+            height: 8px;
+            background: #e74c3c;
+            border-radius: 50%;
+            box-shadow: 0 0 0 2px white;
+        }
+        
+        .domain-stats {
+            background: #34495e;
+            color: white;
+            padding: 12px;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: auto;
+        }
+        
+        .domain-breakdown {
+            font-size: 10px;
+            line-height: 1.4;
+        }
+        
+        .tools-section {
+            background: linear-gradient(135deg, #e8f5e8 0%, #d4f4d4 100%);
+            padding: 20px 25px;
+            border-top: 3px solid #27ae60;
+            margin-top: 30px;
+        }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .tool-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-2px);
+            border-color: #27ae60;
+            box-shadow: 0 5px 20px rgba(39,174,96,0.2);
+        }
+        
+        .tool-icon {
+            width: 24px;
+            height: 24px;
+            background: #27ae60;
+            border-radius: 6px;
+            margin: 0 auto 8px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        
+        .tool-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .summary-stats {
+            background: #ecf0f1;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 10px;
+            border-left: 5px solid #3498db;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .stat-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+        
+        @media (max-width: 1200px) {
+            .domains-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .domains-overview {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .domains-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .domains-overview {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .personas-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .summary-bar {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Complete Business Metrics Hierarchy Framework</h1>
+            <p>Personas, Business Domains, Metrics & Tools Integration</p>
+        </div>
+        
+        <!-- PERSONAS SECTION -->
+        <div class="personas-section">
+            <div class="section-title">
+                <span>👥</span>
+                <span>Key Personas</span>
+            </div>
+            <div class="personas-grid">
+                <div class="persona-card">
+                    <div class="persona-icon">M</div>
+                    <div class="persona-title">Marketing</div>
+                </div>
+                <div class="persona-card">
+                    <div class="persona-icon">AE</div>
+                    <div class="persona-title">Account Executive</div>
+                </div>
+                <div class="persona-card">
+                    <div class="persona-icon">RM</div>
+                    <div class="persona-title">Renewal Managers</div>
+                </div>
+                <div class="persona-card">
+                    <div class="persona-icon">PM</div>
+                    <div class="persona-title">Product Managers</div>
+                </div>
+                <div class="persona-card">
+                    <div class="persona-icon">CS</div>
+                    <div class="persona-title">CS/CX</div>
+                </div>
+                <div class="persona-card">
+                    <div class="persona-icon">F</div>
+                    <div class="persona-title">Finance</div>
+                </div>
+                <div class="persona-card">
+                    <div class="persona-icon">L</div>
+                    <div class="persona-title">Leadership</div>
+                </div>
+                <div class="persona-card">
+                    <div class="persona-icon">CP</div>
+                    <div class="persona-title">Channel Partners</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- BUSINESS DOMAINS SECTION -->
+        <div class="business-domains-section">
+            <div class="section-title">
+                <span>🏢</span>
+                <span>Business Domains with Metric Counts</span>
+            </div>
+            <div class="domains-overview">
+                <div class="domain-overview-card marketing-card">
+                    <div class="domain-overview-title">Marketing</div>
+                    <div class="domain-overview-stats">Lead Generation<br>Customer Acquisition</div>
+                    <div class="domain-metric-count">4 Total Metrics</div>
+                </div>
+                <div class="domain-overview-card sales-card">
+                    <div class="domain-overview-title">Sales</div>
+                    <div class="domain-overview-stats">Pipeline Management<br>Deal Conversion</div>
+                    <div class="domain-metric-count">19 Total Metrics</div>
+                </div>
+                <div class="domain-overview-card finance-card">
+                    <div class="domain-overview-title">Finance</div>
+                    <div class="domain-overview-stats">Revenue Tracking<br>Unit Economics</div>
+                    <div class="domain-metric-count">27 Total Metrics</div>
+                </div>
+                <div class="domain-overview-card customer-success-card">
+                    <div class="domain-overview-title">Customer Success</div>
+                    <div class="domain-overview-stats">Adoption & Retention<br>Customer Health</div>
+                    <div class="domain-metric-count">12 Total Metrics</div>
+                </div>
+                <div class="domain-overview-card product-card">
+                    <div class="domain-overview-title">Product</div>
+                    <div class="domain-overview-stats">Usage Analytics<br>Feature Adoption</div>
+                    <div class="domain-metric-count">4 Total Metrics</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="summary-bar">
+            <div class="summary-item">
+                <span class="summary-number">47</span>
+                <span>Total Enterprise Metrics</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-number">16</span>
+                <span>North Star Metrics</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-number">31</span>
+                <span>Operational Support Metrics</span>
+            </div>
+            <div class="summary-item">
+                <span class="summary-number">5</span>
+                <span>Business Domains</span>
+            </div>
+        </div>
+        
+        <div class="legend-section">
+            <div class="legend-grid">
+                <div class="legend-item">
+                    <div class="legend-color north-star"></div>
+                    <span><strong>North Star Metrics</strong> - Key business drivers</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color operational"></div>
+                    <span><strong>Operational Support</strong> - Supporting metrics</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color cross-domain"></div>
+                    <span><strong>Cross-Domain Metrics</strong> - Red border + dot indicator</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color single-domain"></div>
+                    <span><strong>Single-Domain</strong> - Domain-specific metrics</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <!-- NORTH STAR METRICS -->
+            <div class="hierarchy-level">
+                <div class="level-header">
+                    <div class="level-icon north-star">★</div>
+                    <span>TIER 1: North Star Metrics (16 Metrics)</span>
+                </div>
+                <div class="metrics-container">
+                    <div class="domains-grid">
+                        <div class="domain-column">
+                            <div class="domain-header domain-marketing">Marketing</div>
+                            <div class="metric-item metric-north-star">
+                                MQL to SQL Ratio
+                            </div>
+                            <div class="metric-item metric-north-star shared-metric">
+                                CAC to LTV ratio
+                            </div>
+                            <div class="domain-stats">
+                                <div class="domain-breakdown">
+                                    1 Marketing-only<br>
+                                    1 Cross-domain<br>
+                                    <strong>2 Total North Star</strong>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="domain-column">
+                            <div class="domain-header domain-sales">Sales</div>
+                            <div class="metric-item metric-north-star">
+                                Win/Loss Ratio /ARR/IACV
+                            </div>
+                            <div class="metric-item metric-north-star shared-metric">
+                                CAC to LTV ratio
+                            </div>
+                            <div class="metric-item metric-north-star shared-metric">
+                                ARR
+                            </div>
+                            <div class="metric-item metric-north-star shared-metric">
+                                ARR Growth %
+                            </div>
+                            <div class="metric-item metric-north-star shared-metric">
+                                ACV
+                            </div>
+                            <div class="metric-item metric-north-star shared-metric">
+                                RPO / cRPO
+                            </div>
+                            <div class="metric-item metric-north-star shared-metric">
+                                Net Revenue Retention
+                            </div>
+                            <div class="metric-item metric-north-star shared-metric">
+                                Renewal Rate (99%+)
+                            </div>
+                            <div class="metric-item metric-north-star shared-metric">
+                                ATR $, #
+                            </div>
+                            <div class="domain-stats">
+                                <div class="domain-breakdown">
+                                    1 Sales-only<br>
+                                    8 Cross-domain<br>
+                                    <strong>9 Total North Star</strong>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="domain-column">
+                            <div class="domain-header domain-finance">Finance</div>
+                            <div class="metric-item metric-north-star shared-metric">
+                                CAC to LTV ratio
+                            </div>
+                            <div class="metric-item metric-north-star shared-metric">
+                                ARR
+                            </div>
+                            <div class="metric-item metric-north-star shared-metric">
+                                ARR Growth %
+                            </div>
+                            <div class="metric-item metric-north-star shared-metric">
+                                ACV
+                            </div>
+                            <div class="metric-item metric-north-star shared-metric">
+                                RPO / cRPO
+                            </div>
+                            <div class="metric-item metric-north-star shared-metric">
+                                Net Revenue Retention
+                            </div>
+                            <div class="metric-item metric-north-star shared-metric">
+                                Renewal Rate (99%+)
+                            </div>
+                            <div class="metric-item metric-north-star shared-metric">
+                                ATR $, #
+                            </div>
+                            <div class="metric-item metric-north-star">
+                                Growth % + Profit % (Rule of 40)
+                            </div>
+                            <div class="domain-stats">
+                                <div class="domain-breakdown">
+                                    1 Finance-only<br>
+                                    8 Cross-domain<br>
+                                    <strong>9 Total North Star</strong>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="domain-column">
+                            <div class="domain-header domain-customer-success">Customer Success</div>
+                            <div class="metric-item metric-north-star shared-metric">
+                                Critical Feature Adoption % (90%+)
+                            </div>
+                            <div class="metric-item metric-north-star shared-metric">
+                                Net Revenue Retention
+                            </div>
+                            <div class="metric-item metric-north-star shared-metric">
+                                Renewal Rate (99%+)
+                            </div>
+                            <div class="metric-item metric-north-star shared-metric">
+                                ATR $, #
+                            </div>
+                            <div class="metric-item metric-north-star">
+                                Time to Value
+                            </div>
+                            <div class="metric-item metric-north-star">
+                                MTTR
+                            </div>
+                            <div class="metric-item metric-north-star">
+                                NPS
+                            </div>
+                            <div class="domain-stats">
+                                <div class="domain-breakdown">
+                                    3 CS-only<br>
+                                    4 Cross-domain<br>
+                                    <strong>7 Total North Star</strong>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="domain-column">
+                            <div class="domain-header domain-product">Product</div>
+                            <div class="metric-item metric-north-star shared-metric">
+                                Critical Feature Adoption % (90%+)
+                            </div>
+                            <div class="domain-stats">
+                                <div class="domain-breakdown">
+                                    0 Product-only<br>
+                                    1 Cross-domain<br>
+                                    <strong>1 Total North Star</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- OPERATIONAL SUPPORT METRICS -->
+            <div class="hierarchy-level">
+                <div class="level-header">
+                    <div class="level-icon operational">⚙</div>
+                    <span>TIER 2: Operational Support Metrics (31 Metrics)</span>
+                </div>
+                <div class="metrics-container">
+                    <div class="domains-grid">
+                        <div class="domain-column">
+                            <div class="domain-header domain-marketing">Marketing</div>
+                            <div class="metric-item metric-operational">
+                                Lead Velocity Rate (LVR)
+                            </div>
+                            <div class="metric-item metric-operational shared-metric">
+                                Customer Acquisition Cost (CAC)
+                            </div>
+                            <div class="metric-item metric-operational shared-metric">
+                                CAC Payback Period
+                            </div>
+                            <div class="metric-item metric-operational shared-metric">
+                                Customer Lifetime Value (LTV)
+                            </div>
+                            <div class="domain-stats">
+                                <div class="domain-breakdown">
+                                    1 Marketing-only<br>
+                                    3 Cross-domain<br>
+                                    <strong>4 Total Support</strong>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="domain-column">
+                            <div class="domain-header domain-sales">Sales</div>
+                            <div class="metric-item metric-operational">
+                                Forecast ACV New Deals/Upsell Won Rate
+                            </div>
+                            <div class="metric-item metric-operational">
+                                Avg Deal Size 1st & 2nd Upsell
+                            </div>
+                            <div class="metric-item metric-operational">
+                                Journey Volume
+                            </div>
+                            <div class="metric-item metric-operational">
+                                Deal Cycle Time
+                            </div>
+                            <div class="metric-item metric-operational">
+                                Pipeline Coverage
+                            </div>
+                            <div class="metric-item metric-operational shared-metric">
+                                Customer Acquisition Cost (CAC)
+                            </div>
+                            <div class="metric-item metric-operational shared-metric">
+                                CAC Payback Period
+                            </div>
+                            <div class="metric-item metric-operational shared-metric">
+                                Customer Lifetime Value (LTV)
+                            </div>
+                            <div class="metric-item metric-operational shared-metric">
+                                Total Contract Value (TCV)
+                            </div>
+                            <div class="metric-item metric-operational shared-metric">
+                                Churn Rate (ACV, ARR, #)
+                            </div>
+                            <div class="domain-stats">
+                                <div class="domain-breakdown">
+                                    5 Sales-only<br>
+                                    12 Cross-domain<br>
+                                    <strong>17 Total Support</strong>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="domain-column">
+                            <div class="domain-header domain-finance">Finance</div>
+                            <div class="metric-item metric-operational shared-metric">
+                                Customer Acquisition Cost (CAC)
+                            </div>
+                            <div class="metric-item metric-operational shared-metric">
+                                CAC Payback Period
+                            </div>
+                            <div class="metric-item metric-operational shared-metric">
+                                Customer Lifetime Value (LTV)
+                            </div>
+                            <div class="metric-item metric-operational shared-metric">
+                                Total Contract Value (TCV)
+                            </div>
+                            <div class="metric-item metric-operational shared-metric">
+                                Existing ACV (EACV)
+                            </div>
+                            <div class="metric-item metric-operational shared-metric">
+                                Gross ACV (GACV)
+                            </div>
+                            <div class="metric-item metric-operational shared-metric">
+                                Net ACV (NACV)
+                            </div>
+                            <div class="metric-item metric-operational shared-metric">
+                                Average Revenue Per Customer
+                            </div>
+                            <div class="metric-item metric-operational shared-metric">
+                                ARR/ACV PEPM
+                            </div>
+                            <div class="metric-item metric-operational shared-metric">
+                                SaaS Magic Number
+                            </div>
+                            <div class="metric-item metric-operational shared-metric">
+                                Upsell/Down-sell/Cross-sell
+                            </div>
+                            <div class="metric-item metric-operational shared-metric">
+                                IORR
+                            </div>
+                            <div class="metric-item metric-operational shared-metric">
+                                New logo ARR, ACV, #
+                            </div>
+                            <div class="metric-item metric-operational shared-metric">
+                                Churn Rate (ACV, ARR, #)
+                            </div>
+                            <div class="metric-item metric-operational shared-metric">
+                                Customer Retention Rate
+                            </div>
+                            <div class="metric-item metric-operational shared-metric">
+                                Gross Revenue Retention (GRR)
+                            </div>
+                            <div class="metric-item metric-operational">
+                                LTM Revenue
+                            </div>
+                            <div class="metric-item metric-operational">
+                                Growth Efficiency Index
+                            </div>
+                            <div class="metric-item metric-operational">
+                                Quick Ratio
+                            </div>
+                            <div class="metric-item metric-operational">
+                                Revenue Growth %
+                            </div>
+                            <div class="metric-item metric-operational">
+                                Profit Margin %
+                            </div>
+                            <div class="metric-item metric-operational">
+                                Customer Count Thresholds
+                            </div>
+                            <div class="domain-stats">
+                                <div class="domain-breakdown">
+                                    6 Finance-only<br>
+                                    16 Cross-domain<br>
+                                    <strong>22 Total Support</strong>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="domain-column">
+                            <div class="domain-header domain-customer-success">Customer Success</div>
+                            <div class="metric-item metric-operational shared-metric">
+                                # Active Users
+                            </div>
+                            <div class="metric-item metric-operational shared-metric">
+                                Go Lives
+                            </div>
+                            <div class="metric-item metric-operational shared-metric">
+                                # Licensed Users
+                            </div>
+                            <div class="metric-item metric-operational shared-metric">
+                                Churn Rate (ACV, ARR, #)
+                            </div>
+                            <div class="metric-item metric-operational shared-metric">
+                                Customer Retention Rate
+                            </div>
+                            <div class="metric-item metric-operational shared-metric">
+                                Gross Revenue Retention (GRR)
+                            </div>
+                            <div class="metric-item metric-operational">
+                                Customer Health Score
+                            </div>
+                            <div class="domain-stats">
+                                <div class="domain-breakdown">
+                                    1 CS-only<br>
+                                    6 Cross-domain<br>
+                                    <strong>7 Total Support</strong>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="domain-column">
+                            <div class="domain-header domain-product">Product</div>
+                            <div class="metric-item metric-operational shared-metric">
+                                # Active Users
+                            </div>
+                            <div class="metric-item metric-operational shared-metric">
+                                Go Lives
+                            </div>
+                            <div class="metric-item metric-operational shared-metric">
+                                # Licensed Users
+                            </div>
+                            <div class="domain-stats">
+                                <div class="domain-breakdown">
+                                    0 Product-only<br>
+                                    3 Cross-domain<br>
+                                    <strong>3 Total Support</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SUMMARY STATISTICS -->
+            <div class="summary-stats">
+                <h3 style="margin-top: 0; color: #2c3e50;">Business Domain Metric Distribution</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">Marketing</div>
+                        <div class="stat-label">2 North Star + 4 Support = 6 Total</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">Sales</div>
+                        <div class="stat-label">9 North Star + 17 Support = 26 Total</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">Finance</div>
+                        <div class="stat-label">9 North Star + 22 Support = 31 Total</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">Customer Success</div>
+                        <div class="stat-label">7 North Star + 7 Support = 14 Total</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">Product</div>
+                        <div class="stat-label">1 North Star + 3 Support = 4 Total</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">85%</div>
+                        <div class="stat-label">Metrics span multiple domains</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- CONSUMPTION TOOLS SECTION -->
+        <div class="tools-section">
+            <div class="section-title">
+                <span>🛠️</span>
+                <span>Consumption Tools</span>
+            </div>
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-icon">SF</div>
+                    <div class="tool-name">Salesforce</div>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">GS</div>
+                    <div class="tool-name">Gainsight</div>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">PB</div>
+                    <div class="tool-name">Power BI</div>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">SN</div>
+                    <div class="tool-name">ServiceNow</div>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">AI</div>
+                    <div class="tool-name">AI/UX Dashboards</div>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">API</div>
+                    <div class="tool-name">API Integrations</div>
+                </div>
+                <div class="tool-card">
+                    <div class="tool-icon">WF</div>
+                    <div class="tool-name">Workflow Automation</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

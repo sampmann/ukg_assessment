@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete 15-Tab Data Architecture Assessment Interview Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .tab-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .tab-nav {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+            flex-wrap: wrap;
+        }
+        
+        .tab-nav button {
+            background: none;
+            border: none;
+            padding: 12px 15px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            color: #495057;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+        }
+        
+        .tab-nav button:hover {
+            background: #e9ecef;
+            color: #212529;
+        }
+        
+        .tab-nav button.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+            background: white;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 30px;
+            min-height: 600px;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .section-title {
+            color: #2c3e50;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        
+        .section-description {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #3498db;
+            font-size: 0.95em;
+        }
+        
+        .category {
+            margin-bottom: 25px;
+        }
+        
+        .category-title {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            font-size: 1em;
+        }
+        
+        .question-card {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .question-header {
+            background: #f8f9fa;
+            padding: 12px 18px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .question-number {
+            color: #6c757d;
+            font-weight: 600;
+            font-size: 0.85em;
+            margin-bottom: 4px;
+        }
+        
+        .question-text {
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 1em;
+        }
+        
+        .question-details {
+            padding: 15px;
+        }
+        
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 12px;
+        }
+        
+        .detail-box {
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid;
+            font-size: 0.85em;
+        }
+        
+        .follow-up {
+            background: #e3f2fd;
+            border-color: #2196f3;
+            color: #1565c0;
+        }
+        
+        .probe {
+            background: #e8f5e8;
+            border-color: #4caf50;
+            color: #2e7d32;
+        }
+        
+        .architectural-focus {
+            background: #f3e5f5;
+            border-color: #9c27b0;
+            color: #7b1fa2;
+        }
+        
+        .metrics-journey {
+            background: #fff3e0;
+            border-color: #ff9800;
+            color: #ef6c00;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            font-size: 0.8em;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .detail-text {
+            font-size: 0.85em;
+            line-height: 1.4;
+        }
+        
+        .copy-section-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-bottom: 15px;
+            transition: background 0.3s ease;
+        }
+        
+        .copy-section-btn:hover {
+            background: #218838;
+        }
+        
+        .guidelines {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            font-size: 0.9em;
+        }
+        
+        .guidelines h4 {
+            color: #856404;
+            margin-bottom: 8px;
+            font-size: 1em;
+        }
+        
+        .guidelines ul {
+            margin-left: 18px;
+        }
+        
+        .guidelines li {
+            margin: 4px 0;
+            color: #856404;
+        }
+        
+        @media (max-width: 768px) {
+            .tab-nav {
+                flex-direction: column;
+            }
+            
+            .tab-nav button {
+                flex: none;
+                min-width: auto;
+            }
+            
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+            
+            .tab-content {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Complete Data Architecture Assessment Interview Guide</h1>
+            <p>15-Tab Comprehensive Framework for SaaS Metrics Data Architecture Assessment</p>
+        </div>
+
+        <div class="tab-container">
+            <div class="tab-nav">
+                <button class="tab-btn active" onclick="showTab(0)">1. Architecture</button>
+                <button class="tab-btn" onclick="showTab(1)">2. Data Sources</button>
+                <button class="tab-btn" onclick="showTab(2)">3. Semantic Layer</button>
+                <button class="tab-btn" onclick="showTab(3)">4. Data Catalog</button>
+                <button class="tab-btn" onclick="showTab(4)">5. Entity Resolution</button>
+                <button class="tab-btn" onclick="showTab(5)">6. ELT/ETL</button>
+                <button class="tab-btn" onclick="showTab(6)">7. Lineage</button>
+                <button class="tab-btn" onclick="showTab(7)">8. Quality</button>
+                <button class="tab-btn" onclick="showTab(8)">9. Scalability</button>
+                <button class="tab-btn" onclick="showTab(9)">10. Security</button>
+                <button class="tab-btn" onclick="showTab(10)">11. Resilience</button>
+                <button class="tab-btn" onclick="showTab(11)">12. Governance</button>
+                <button class="tab-btn" onclick="showTab(12)">13. Technology</button>
+                <button class="tab-btn" onclick="showTab(13)">14. User Experience</button>
+                <button class="tab-btn" onclick="showTab(14)">15. Strategy</button>
+            </div>
+
+            <!-- Tab 1: Logical Architecture -->
+            <div class="tab-content active">
+                <h2 class="section-title">1. Logical Architecture & Overall Design</h2>
+                <div class="section-description">
+                    <strong>Focus:</strong> Understanding the overall data architecture design and how it supports the journey from source systems to SaaS metrics
+                </div>
+                
+                <button class="copy-section-btn" onclick="copySection(0)">Copy This Section</button>
+
+                <div class="category">
+                    <div class="category-title">Current State Architecture</div>
+                    
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">Q1.1</div>
+                            <div class="question-text">Can you walk me through your current data architecture from source systems to end-user consumption?</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-grid">
+                                <div class="detail-box follow-up">
+                                    <div class="detail-label">Follow-up</div>
+                                    <div class="detail-text">Do you have an architecture diagram you can share? Can you show me the actual data flow for a specific metric like ARR?</div>
+                                </div>
+                                <div class="detail-box probe">
+                                    <div class="detail-label">Probe</div>
+                                    <div class="detail-text">How do specific SaaS metrics like ARR and NRR flow through each architectural layer? What transformations happen at each step?</div>
+                                </div>
+                                <div class="detail-box architectural-focus">
+                                    <div class="detail-label">Architectural Focus</div>
+                                    <div class="detail-text">Complete data flow from source systems → raw data → transformed data → metrics calculation → consumption</div>
+                                </div>
+                                <div class="detail-box metrics-journey">
+                                    <div class="detail-label">Metrics Journey</div>
+                                    <div class="detail-text">Customer contract data → contract value normalization → annualization logic → ARR calculation → dashboard consumption</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">Q1.2</div>
+                            <div class="question-text">How do you define and document your data architecture principles and standards?</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-grid">
+                                <div class="detail-box follow-up">
+                                    <div class="detail-label">Follow-up</div>
+                                    <div class="detail-text">Who owns the architecture decisions? How are they communicated? What happens when principles conflict?</div>
+                                </div>
+                                <div class="detail-box probe">
+                                    <div class="detail-label">Probe</div>
+                                    <div class="detail-text">What principles guide how you structure data to support consistent metric calculations across teams?</div>
+                                </div>
+                                <div class="detail-box architectural-focus">
+                                    <div class="detail-label">Architectural Focus</div>
+                                    <div class="detail-text">Documentation standards for data models, transformation logic, and metric calculation rules</div>
+                                </div>
+                                <div class="detail-box metrics-journey">
+                                    <div class="detail-label">Metrics Journey</div>
+                                    <div class="detail-text">Architectural principles → consistent data structures → standardized metric calculations → reliable business reporting</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">Q1.3</div>
+                            <div class="question-text">What are the main layers in your data architecture (raw, staging, curated, semantic)?</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-grid">
+                                <div class="detail-box follow-up">
+                                    <div class="detail-label">Follow-up</div>
+                                    <div class="detail-text">How is data transformed as it moves through these layers? What tools are used at each layer?</div>
+                                </div>
+                                <div class="detail-box probe">
+                                    <div class="detail-label">Probe</div>
+                                    <div class="detail-text">At which layer do you calculate different types of SaaS metrics? Where does customer aggregation happen vs individual transaction processing?</div>
+                                </div>
+                                <div class="detail-box architectural-focus">
+                                    <div class="detail-label">Architectural Focus</div>
+                                    <div class="detail-text">Layer-by-layer data transformation and where business logic is applied</div>
+                                </div>
+                                <div class="detail-box metrics-journey">
+                                    <div class="detail-label">Metrics Journey</div>
+                                    <div class="detail-text">Raw contract data → staging (cleansing) → curated (business rules) → semantic (metrics) → presentation layer</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">Q1.4</div>
+                            <div class="question-text">How do you handle cross-functional requirements when different teams need the same data?</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-grid">
+                                <div class="detail-box follow-up">
+                                    <div class="detail-label">Follow-up</div>
+                                    <div class="detail-text">Do you have shared services or does each team build their own solutions? How do you prevent data silos?</div>
+                                </div>
+                                <div class="detail-box probe">
+                                    <div class="detail-label">Probe</div>
+                                    <div class="detail-text">How do you ensure Sales, Finance, and Customer Success all get consistent customer and revenue metrics?</div>
+                                </div>
+                                <div class="detail-box architectural-focus">
+                                    <div class="detail-label">Architectural Focus</div>
+                                    <div class="detail-text">Shared data services vs siloed team solutions</div>
+                                </div>
+                                <div class="detail-box metrics-journey">
+                                    <div class="detail-label">Metrics Journey</div>
+                                    <div class="detail-text">Single customer master data → shared transformation layer → team-specific metric views</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">Q1.5</div>
+                            <div class="question-text">How do you handle real-time vs batch processing requirements for different metrics?</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-grid">
+                                <div class="detail-box follow-up">
+                                    <div class="detail-label">Follow-up</div>
+                                    <div class="detail-text">Which metrics need real-time updates vs daily/weekly processing? How do you balance performance and freshness?</div>
+                                </div>
+                                <div class="detail-box probe">
+                                    <div class="detail-label">Probe</div>
+                                    <div class="detail-text">For customer health scores, do you need real-time updates when support tickets are created? How does this impact your architecture?</div>
+                                </div>
+                                <div class="detail-box architectural-focus">
+                                    <div class="detail-label">Architectural Focus</div>
+                                    <div class="detail-text">Real-time vs batch processing architecture decisions</div>
+                                </div>
+                                <div class="detail-box metrics-journey">
+                                    <div class="detail-label">Metrics Journey</div>
+                                    <div class="detail-text">Support ticket creation → real-time event → customer health score update → immediate alert to CS team</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category">
+                    <div class="category-title">Documentation & Governance</div>
+                    
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">Q1.6</div>
+                            <div class="question-text">Where is your data architecture documented and how current is it?</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-grid">
+                                <div class="detail-box follow-up">
+                                    <div class="detail-label">Follow-up</div>
+                                    <div class="detail-text">Who is responsible for keeping it updated? How often is it reviewed? What format is it in?</div>
+                                </div>
+                                <div class="detail-box probe">
+                                    <div class="detail-label">Probe</div>
+                                    <div class="detail-text">Can someone new to the team understand how to trace a metric calculation from documentation alone?</div>
+                                </div>
+                                <div class="detail-box architectural-focus">
+                                    <div class="detail-label">Architectural Focus</div>
+                                    <div class="detail-text">Architecture documentation completeness and maintenance processes</div>
+                                </div>
+                                <div class="detail-box metrics-journey">
+                                    <div class="detail-label">Metrics Journey</div>
+                                    <div class="detail-text">Documentation pathway: source field → transformation rules → business logic → final metric calculation</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">Q1.7</div>
+                            <div class="question-text">Do you have defined "golden paths" or standard patterns for data flows?</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-grid">
+                                <div class="detail-box follow-up">
+                                    <div class="detail-label">Follow-up</div>
+                                    <div class="detail-text">What happens when teams need to deviate from these patterns? How do you approve exceptions?</div>
+                                </div>
+                                <div class="detail-box probe">
+                                    <div class="detail-label">Probe</div>
+                                    <div class="detail-text">What's the standard pattern for creating a new SaaS metric from ideation to production?</div>
+                                </div>
+                                <div class="detail-box architectural-focus">
+                                    <div class="detail-label">Architectural Focus</div>
+                                    <div class="detail-text">Standardized patterns for data ingestion, transformation, and metric creation</div>
+                                </div>
+                                <div class="detail-box metrics-journey">
+                                    <div class="detail-label">Metrics Journey</div>
+                                    <div class="detail-text">New metric golden path: requirement → data discovery → mapping → transformation → validation → deployment</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">Q1.8</div>
+                            <div class="question-text">How do you manage architectural changes and their impact on existing metrics?</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-grid">
+                                <div class="detail-box follow-up">
+                                    <div class="detail-label">Follow-up</div>
+                                    <div class="detail-text">What's your change approval process? How do you assess impact on downstream metrics?</div>
+                                </div>
+                                <div class="detail-box probe">
+                                    <div class="detail-label">Probe</div>
+                                    <div class="detail-text">If you need to change how customer data is structured, how do you ensure existing metrics like NRR continue to work correctly?</div>
+                                </div>
+                                <div class="detail-box architectural-focus">
+                                    <div class="detail-label">Architectural Focus</div>
+                                    <div class="detail-text">Architecture change management and impact analysis</div>
+                                </div>
+                                <div class="detail-box metrics-journey">
+                                    <div class="detail-label">Metrics Journey</div>
+                                    <div class="detail-text">Architecture change → impact analysis on existing metrics → testing → gradual rollout → validation of metric accuracy</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Critical Data Sources -->
+            <div class="tab-content">
+                <h2 class="section-title">2. Critical Data Sources Management</h2>
+                <div class="section-description">
+                    <strong>Focus:</strong> Understanding how source systems feed into the metrics calculation pipeline and mapping source systems to data objects to SaaS metrics
+                </div>
+                
+                <button class="copy-section-btn" onclick="copySection(1)">Copy This Section</button>
+
+                <div class="category">
+                    <div class="category-title">Source System Inventory</div>
+                    
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">Q2.1</div>
+                            <div class="question-text">Can you list the critical systems that feed your SaaS metrics (CRM, billing, product, support)?</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-grid">
+                                <div class="detail-box follow-up">
+                                    <div class="detail-label">Follow-up</div>
+                                    <div class="detail-text">Which of these are most critical for revenue metrics like ARR and NRR? What data objects do you extract from each?</div>
+                                </div>
+                                <div class="detail-box probe">
+                                    <div class="detail-label">Probe</div>
+                                    <div class="detail-text">For each source system, what specific data objects do you extract and which metrics do they enable? Can you map each system to the metrics it supports?</div>
+                                </div>
+                                <div class="detail-box architectural-focus">
+                                    <div class="detail-label">Architectural Focus</div>
+                                    <div class="detail-text">Complete source system inventory and their data contributions</div>
+                                </div>
+                                <div class="detail-box metrics-journey">
+                                    <div class="detail-label">Metrics Journey</div>
+                                    <div class="detail-text">CRM (accounts, opportunities) → sales metrics; Billing (invoices, payments) → revenue metrics; Product (usage events) → adoption metrics</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">Q2.2</div>
+                            <div class="question-text">How do you track and manage SLAs with your source systems?</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-grid">
+                                <div class="detail-box follow-up">
+                                    <div class="detail-label">Follow-up</div>
+                                    <div class="detail-text">What happens when a source system changes schema or has downtime? How quickly are you notified?</div>
+                                </div>
+                                <div class="detail-box probe">
+                                    <div class="detail-label">Probe</div>
+                                    <div class="detail-text">How does source system reliability impact metric accuracy and freshness? Can you give an example?</div>
+                                </div>
+                                <div class="detail-box architectural-focus">
+                                    <div class="detail-label">Architectural Focus</div>
+                                    <div class="detail-text">Source system reliability and change management processes</div>
+                                </div>
+                                <div class="detail-box metrics-journey">
+                                    <div class="detail-label">Metrics Journey</div>
+                                    <div class="detail-text">Source downtime → delayed data → stale metrics → business decision delays → recovery procedures</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">Q2.3</div>
+                            <div class="question-text">Do you have formal contracts or agreements with source system owners?</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-grid">
+                                <div class="detail-box follow-up">
+                                    <div class="detail-label">Follow-up</div>
+                                    <div class="detail-text">How are breaking changes communicated and managed? What's the advance notice period?</div>
+                                </div>
+                                <div class="detail-box probe">
+                                    <div class="detail-label">Probe</div>
+                                    <div class="detail-text">What's the process when a source system change could impact metric calculations? How do you test the impact?</div>
+                                </div>
+                                <div class="detail-box architectural-focus">
+                                    <div class="detail-label">Architectural Focus</div>
+                                    <div class="detail-text">Change management processes between source systems and data architecture</div>
+                                </div>
+                                <div class="detail-box metrics-journey">
+                                    <div class="detail-label">Metrics Journey</div>
+                                    <div class="detail-text">Source change notification → impact analysis → metric testing → business communication → rollout coordination</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">Q2.4</div>
+                            <div class="question-text">What's your backup plan if a critical source system becomes unavailable?</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-grid">
+                                <div class="detail-box follow-up">
+                                    <div class="detail-label">Follow-up</div>
+                                    <div class="detail-text">Do you have alternative data sources? How long can you operate without each system?</div>
+                                </div>
+                                <div class="detail-box probe">
+                                    <div class="detail-label">Probe</div>
+                                    <div class="detail-text">If your billing system goes down, how does this impact ARR reporting? Do you have manual processes or alternative sources?</div>
+                                </div>
+                                <div class="detail-box architectural-focus">
+                                    <div class="detail-label">Architectural Focus</div>
+                                    <div class="detail-text">Business continuity planning for source system dependencies</div>
+                                </div>
+                                <div class="detail-box metrics-journey">
+                                    <div class="detail-label">Metrics Journey</div>
+                                    <div class="detail-text">Primary source failure → alternative data source activation → manual data entry procedures → metric calculation continuity</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category">
+                    <div class="category-title">Data Ingestion Patterns</div>
+                    
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">Q2.5</div>
+                            <div class="question-text">What's your primary method for extracting data from source systems?</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-grid">
+                                <div class="detail-box follow-up">
+                                    <div class="detail-label">Follow-up</div>
+                                    <div class="detail-text">Batch vs streaming? Change data capture? API calls? File drops? What determines the method choice?</div>
+                                </div>
+                                <div class="detail-box probe">
+                                    <div class="detail-label">Probe</div>
+                                    <div class="detail-text">How does your ingestion method affect metric freshness and business decision timeliness? Which metrics need real-time ingestion?</div>
+                                </div>
+                                <div class="detail-box architectural-focus">
+                                    <div class="detail-label">Architectural Focus</div>
+                                    <div class="detail-text">Data ingestion patterns and their impact on metric calculation timing</div>
+                                </div>
+                                <div class="detail-box metrics-journey">
+                                    <div class="detail-label">Metrics Journey</div>
+                                    <div class="detail-text">Real-time usage events → immediate feature adoption tracking vs daily batch contracts → next-day ARR updates</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">Q2.6</div>
+                            <div class="question-text">How do you handle late-arriving data or corrections from source systems?</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-grid">
+                                <div class="detail-box follow-up">
+                                    <div class="detail-label">Follow-up</div>
+                                    <div class="detail-text">Can you reprocess historical periods if needed? How far back can you go? What's the process?</div>
+                                </div>
+                                <div class="detail-box probe">
+                                    <div class="detail-label">Probe</div>
+                                    <div class="detail-text">How do data corrections impact historical metric trending and period-over-period comparisons?</div>
+                                </div>
+                                <div class="detail-box architectural-focus">
+                                    <div class="detail-label">Architectural Focus</div>
+                                    <div class="detail-text">Data correction and reprocessing capabilities</div>
+                                </div>
+                                <div class="detail-box metrics-journey">
+                                    <div class="detail-label">Metrics Journey</div>
+                                    <div class="detail-text">Retroactive contract amendment → historical data correction → ARR recalculation → updated trend analysis</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">Q2.7</div>
+                            <div class="question-text">What's your typical data latency from source system update to availability for metrics?</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-grid">
+                                <div class="detail-box follow-up">
+                                    <div class="detail-label">Follow-up</div>
+                                    <div class="detail-text">Is this acceptable for your business needs? Which stakeholders complain about latency?</div>
+                                </div>
+                                <div class="detail-box probe">
+                                    <div class="detail-label">Probe</div>
+                                    <div class="detail-text">Which metrics need real-time updates vs daily/weekly refresh for effective business operations? How do you prioritize?</div>
+                                </div>
+                                <div class="detail-box architectural-focus">
+                                    <div class="detail-label">Architectural Focus</div>
+                                    <div class="detail-text">Data latency requirements and current performance</div>
+                                </div>
+                                <div class="detail-box metrics-journey">
+                                    <div class="detail-label">Metrics Journey</div>
+                                    <div class="detail-text">Customer support ticket creation → immediate customer health score update vs monthly churn prediction model refresh</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">Q2.8</div>
+                            <div class="question-text">How do you monitor and alert on data ingestion issues?</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-grid">
+                                <div class="detail-box follow-up">
+                                    <div class="detail-label">Follow-up</div>
+                                    <div class="detail-text">What alerts do you have in place? Who gets notified? What's the escalation process?</div>
+                                </div>
+                                <div class="detail-box probe">
+                                    <div class="detail-label">Probe</div>
+                                    <div class="detail-text">If data ingestion fails for your billing system, how quickly do you detect it and what's the impact on financial reporting?</div>
+                                </div>
+                                <div class="detail-box architectural-focus">
+                                    <div class="detail-label">Architectural Focus</div>
+                                    <div class="detail-text">Data ingestion monitoring and incident response</div>
+                                </div>
+                                <div class="detail-box metrics-journey">
+                                    <div class="detail-label">Metrics Journey</div>
+                                    <div class="detail-text">Ingestion failure detection → automated alerts → impact assessment → stakeholder notification → resolution procedures</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 3: Semantic Layer -->
+            <div class="tab-content">
+                <h2 class="section-title">3. Semantic/Metrics Layer</h2>
+                <div class="section-description">
+                    <strong>Focus:</strong> How business logic and metric calculations are implemented and standardized across the organization
+                </div>
+                
+                <button class="copy-section-btn" onclick="copySection(2)">Copy This Section</button>
+
+                <div class="category">
+                    <div class="category-title">Metrics Definition & Management</div>
+                    
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">Q3.1</div>
+                            <div class="question-text">Where do you define your core SaaS metrics like ARR, NRR, Customer Health Score?</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-grid">
+                                <div class="detail-box follow-up">
+                                    <div class="detail-label">Follow-up</div>
+                                    <div class="detail-text">Is there a central repository or are they defined in multiple places? Who owns these definitions?</div>
+                                </div>
+                                <div class="detail-box probe">
+                                    <div class="detail-label">Probe</div>
+                                    <div class="detail-text">Can you show me the exact calculation logic for ARR? Where is this logic stored and how is it versioned?</div>
+                                </div>
+                                <div class="detail-box architectural-focus">
+                                    <div class="detail-label">Architectural Focus</div>
+                                    <div class="detail-text">Centralized vs distributed metric definition storage and ownership</div>
+                                </div>
+                                <div class="detail-box metrics-journey">
+                                    <div class="detail-label">Metrics Journey</div>
+                                    <div class="detail-text">Business requirement → metric definition → calculation logic → code implementation → validation → deployment</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">Q3.2</div>
+                            <div class="question-text">How do you ensure consistent calculation of metrics across different tools and teams?</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-grid">
+                                <div class="detail-box follow-up">
+                                    <div class="detail-label">Follow-up</div>
+                                    <div class="detail-text">Do Sales, Finance, and Customer Success teams get the same ARR numbers? How do you verify this?</div>
+                                </div>
+                                <div class="detail-box probe">
+                                    <div class="detail-label">Probe</div>
+                                    <div class="detail-text">Walk me through how the same underlying customer data produces consistent metrics in different team dashboards</div>
+                                </div>
+                                <div class="detail-box architectural-focus">
+                                    <div class="detail-label">Architectural Focus</div>
+                                    <div class="detail-text">Metric calculation consistency across consumption points</div>
+                                </div>
+                                <div class="detail-box metrics-journey">
+                                    <div class="detail-label">Metrics Journey</div>
+                                    <div class="detail-text">Single source of truth → standardized calculation layer → multiple consumption interfaces → consistent business metrics</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">Q3.3</div>
+                            <div class="question-text">When you need to change a metric definition, what's your process?</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-grid">
+                                <div class="detail-box follow-up">
+                                    <div class="detail-label">Follow-up</div>
+                                    <div class="detail-text">How do you handle historical comparability? Who approves changes? How do you communicate them?</div>
+                                </div>
+                                <div class="detail-box probe">
+                                    <div class="detail-label">Probe</div>
+                                    <div class="detail-text">Show me an example of how you've changed a metric definition and maintained historical trending</div>
+                                </div>
+                                <div class="detail-box architectural-focus">
+                                    <div class="detail-label">Architectural Focus</div>
+                                    <div class="detail-text">Metric versioning and change management processes</div>
+                                </div>
+                                <div class="detail-box metrics-journey">
+                                    <div class="detail-label">Metrics Journey</div>
+                                    <div class="detail-text">Metric definition change → historical impact analysis → stakeholder approval → parallel calculation → transition</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">Q3.4</div>
+                            <div class="question-text">How do you handle metric dependencies and complex calculations?</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-grid">
+                                <div class="detail-box follow-up">
+                                    <div class="detail-label">Follow-up</div>
+                                    <div class="detail-text">Which metrics depend on other metrics? How do you manage the calculation order? What happens if a dependency fails?</div>
+                                </div>
+                                <div class="detail-box probe">
+                                    <div class="detail-label">Probe</div>
+                                    <div class="detail-text">For example, how does Customer Lifetime Value depend on other metrics like retention rate and average deal size?</div>
+                                </div>
+                                <div class="detail-box architectural-focus">
+                                    <div class="detail-label">Architectural Focus</div>
+                                    <div class="detail-text">Metric dependency management and calculation orchestration</div>
+                                </div>
+                                <div class="detail-box metrics-journey">
+                                    <div class="detail-label">Metrics Journey</div>
+                                    <div class="detail-text">Base metrics (retention rate, deal size) → intermediate calculations → complex derived metrics (LTV) → validation → business consumption</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category">
+                    <div class="category-title">Business Logic Implementation</div>
+                    
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">Q3.5</div>
+                            <div class="question-text">Where does your business logic live for complex calculations?</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-grid">
+                                <div class="detail-box follow-up">
+                                    <div class="detail-label">Follow-up</div>
+                                    <div class="detail-text">In the database? BI tool? Application layer? Spreadsheets? How do you avoid duplication?</div>
+                                </div>
+                                <div class="detail-box probe">
+                                    <div class="detail-label">Probe</div>
+                                    <div class="detail-text">For complex metrics like Customer Lifetime Value, where is each component calculated? How do you ensure maintainability?</div>
+                                </div>
+                                <div class="detail-box architectural-focus">
+                                    <div class="detail-label">Architectural Focus</div>
+                                    <div class="detail-text">Business logic placement in the architecture stack</div>
+                                </div>
+                                <div class="detail-box metrics-journey">
+                                    <div class="detail-label">Metrics Journey</div>
+                                    <div class="detail-text">Customer acquisition cost + customer lifespan + revenue per customer → LTV calculation engine</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">Q3.6</div>
+                            <div class="question-text">How do you handle SaaS-specific complexity like contract modifications, upgrades, downgrades?</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-grid">
+                                <div class="detail-box follow-up">
+                                    <div class="detail-label">Follow-up</div>
+                                    <div class="detail-text">Can you trace how an upsell flows through to NRR calculation? What about mid-period changes?</div>
+                                </div>
+                                <div class="detail-box probe">
+                                    <div class="detail-label">Probe</div>
+                                    <div class="detail-text">Walk me through when a customer upgrades mid-period - how does this impact ARR, NRR, and customer health metrics?</div>
+                                </div>
+                                <div class="detail-box architectural-focus">
+                                    <div class="detail-label">Architectural Focus</div>
+                                    <div class="detail-text">Complex business logic handling for SaaS scenarios</div>
+                                </div>
+                                <div class="detail-box metrics-journey">
+                                    <div class="detail-label">Metrics Journey</div>
+                                    <div class="detail-text">Contract change event → proration calculation → ARR impact → NRR calculation → expansion revenue attribution</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">Q3.7</div>
+                            <div class="question-text">Do you have a semantic layer or metrics layer that abstracts business logic from underlying data?</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-grid">
+                                <div class="detail-box follow-up">
+                                    <div class="detail-label">Follow-up</div>
+                                    <div class="detail-text">What tools do you use? How widely adopted is it? What's the governance around it?</div>
+                                </div>
+                                <div class="detail-box probe">
+                                    <div class="detail-label">Probe</div>
+                                    <div class="detail-text">How does your semantic layer ensure that 'Active Customer' means the same thing across all metrics and reports?</div>
+                                </div>
+                                <div class="detail-box architectural-focus">
+                                    <div class="detail-label">Architectural Focus</div>
+                                    <div class="detail-text">Semantic layer implementation and adoption</div>
+                                </div>
+                                <div class="detail-box metrics-journey">
+                                    <div class="detail-label">Metrics Journey</div>
+                                    <div class="detail-text">Raw customer activity data → business rule engine → standardized 'Active Customer' definition → consistent usage across customer metrics</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">Q3.8</div>
+                            <div class="question-text">How do you test and validate complex business logic changes?</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-grid">
+                                <div class="detail-box follow-up">
+                                    <div class="detail-label">Follow-up</div>
+                                    <div class="detail-text">What's your testing process? Do you have test scenarios? How do you validate against known results?</div>
+                                </div>
+                                <div class="detail-box probe">
+                                    <div class="detail-label">Probe</div>
+                                    <div class="detail-text">When you change the logic for calculating customer health scores, how do you ensure the new logic produces reasonable results?</div>
+                                </div>
+                                <div class="detail-box architectural-focus">
+                                    <div class="detail-label">Architectural Focus</div>
+                                    <div class="detail-text">Business logic testing and validation procedures</div>
+                                </div>
+                                <div class="detail-box metrics-journey">
+                                    <div class="detail-label">Metrics Journey</div>
+                                    <div class="detail-text">Logic change → test scenario creation → historical data validation → parallel calculation → result comparison → stakeholder approval</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 4: Data Catalog -->
+            <div class="tab-content">
+                <h2 class="section-title">4. Data Catalog & Glossary</h2>
+                <div class="section-description">
+                    <strong>Focus:</strong> How teams discover, understand, and document data and metrics for effective usage and governance
+                </div>
+                
+                <button class="copy-section-btn" onclick="copySection(3)">Copy This Section</button>
+
+                <div class="category">
+                    <div class="category-title">Documentation & Discovery</div>
+                    
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">Q4.1</div>
+                            <div class="question-text">How do team members discover what data is available and understand what it means?</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-grid">
+                                <div class="detail-box follow-up">
+                                    <div class="detail-label">Follow-up</div>
+                                    <div class="detail-text">Do you have a data catalog? How complete is it? How often is it updated? Who maintains it?</div>
+                                </div>
+                                <div class="detail-box probe">
+                                    <div class="detail-label">Probe</div>
+                                    <div class="detail-text">If a business user wants to understand how Customer Health Score is calculated, how would they find this information?</div>
+                                </div>
+                                <div class="detail-box architectural-focus">
+                                    <div class="detail-label">Architectural Focus</div>
+                                    <div class="detail-text">Data discovery and documentation systems</div>
+                                </div>
+                                <div class="detail-box metrics-journey">
+                                    <div class="detail-label">Metrics Journey</div>
+                                    <div class="detail-text">Business question → data catalog search → metric definition → calculation logic → source data dependencies</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">Q4.2</div>
+                            <div class="question-text">How do you document business context and definitions for your data?</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-grid">
+                                <div class="detail-box follow-up">
+                                    <div class="detail-label">Follow-up</div>
+                                    <div class="detail-text">Where would a new analyst learn what 'Active Customer' means? How detailed are your definitions?</div>
+                                </div>
+                                <div class="detail-box probe">
+                                    <div class="detail-label">Probe</div>
+                                    <div class="detail-text">How do you ensure business definitions remain consistent as data moves through transformation layers?</div>
+                                </div>
+                                <div class="detail-box architectural-focus">
+                                    <div class="detail-label">Architectural Focus</div>
+                                    <div class="detail-text">Business context documentation and maintenance</div>
+                                </div>
+                                <div class="detail-box metrics-journey">
+                                    <div class="detail-label">Metrics Journey</div>
+                                    <div class="detail-text">Business stakeholder input → formal definition creation → technical implementation → documentation → validation</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">Q4.3</div>
+                            <div class="question-text">When someone needs new data for analysis, what's the process?</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-grid">
+                                <div class="detail-box follow-up">
+                                    <div class="detail-label">Follow-up</div>
+                                    <div class="detail-text">Self-service discovery vs requesting through data team? How long does it typically take? What are the bottlenecks?</div>
+                                </div>
+                                <div class="detail-box probe">
+                                    <div class="detail-label">Probe</div>
+                                    <div class="detail-text">If a product manager wants to create a new feature adoption metric, what's the end-to-end process?</div>
+                                </div>
+                                <div class="detail-box architectural-focus">
+                                    <div class="detail-label">Architectural Focus</div>
+                                    <div class="detail-text">Self-service capabilities vs centralized data provisioning</div>
+                                </div>
+                                <div class="detail-box metrics-journey">
+                                    <div class="detail-label">Metrics Journey</div>
+                                    <div class="detail-text">Business requirement → data discovery → access request → metric creation → validation → deployment</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">Q4.4</div>
+                            <div class="question-text">How do you handle data definitions that might be interpreted differently by different teams?</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-grid">
+                                <div class="detail-box follow-up">
+                                    <div class="detail-label">Follow-up</div>
+                                    <div class="detail-text">Who resolves definitional conflicts? What's the escalation process? How do you prevent future conflicts?</div>
+                                </div>
+                                <div class="detail-box probe">
+                                    <div class="detail-label">Probe</div>
+                                    <div class="detail-text">How do you ensure 'customer churn' means the same thing to Sales, Customer Success, and Finance teams?</div>
+                                </div>
+                                <div class="detail-box architectural-focus">
+                                    <div class="detail-label">Architectural Focus</div>
+                                    <div class="detail-text">Data governance and definition standardization</div>
+                                </div>
+                                <div class="detail-box metrics-journey">
+                                    <div class="detail-label">Metrics Journey</div>
+                                    <div class="detail-text">Definition conflict → stakeholder meeting → business impact analysis → standard definition agreement → implementation</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">Q4.5</div>
+                            <div class="question-text">What self-service capabilities do you provide to business users?</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-grid">
+                                <div class="detail-box follow-up">
+                                    <div class="detail-label">Follow-up</div>
+                                    <div class="detail-text">Can users create their own metrics? Build their own reports? What are the guardrails?</div>
+                                </div>
+                                <div class="detail-box probe">
+                                    <div class="detail-label">Probe</div>
+                                    <div class="detail-text">How do you balance self-service flexibility with data governance and consistency?</div>
+                                </div>
+                                <div class="detail-box architectural-focus">
+                                    <div class="detail-label">Architectural Focus</div>
+                                    <div class="detail-text">Self-service data access and governance balance</div>
+                                </div>
+                                <div class="detail-box metrics-journey">
+                                    <div class="detail-label">Metrics Journey</div>
+                                    <div class="detail-text">Business user need → self-service portal → guided metric creation → automatic validation → deployment → governance monitoring</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 5: Entity Resolution -->
+            <div class="tab-content">
+                <h2 class="section-title">5. Entity Resolution</h2>
+                <div class="section-description">
+                    <strong>Focus:</strong> How customer, user, and account entities are managed across systems and their impact on SaaS metrics accuracy
+                </div>
+                
+                <button class="copy-section-btn" onclick="copySection(4)">Copy This Section</button>
+
+                <div class="category">
+                    <div class="category-title">Customer Data Management</div>
+                    
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">Q5.1</div>
+                            <div class="question-text">How do you handle customer identity across multiple systems?</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-grid">
+                                <div class="detail-box follow-up">
+                                    <div class="detail-label">Follow-up</div>
+                                    <div class="detail-text">What's your process for resolving duplicate customers? How often do you run deduplication? What's your match criteria?</div>
+                                </div>
+                                <div class="detail-box probe">
+                                    <div class="detail-label">Probe</div>
+                                    <div class="detail-text">How does customer identity resolution impact metrics like customer count and customer lifetime value?</div>
+                                </div>
+                                <div class="detail-box architectural-focus">
+                                    <div class="detail-label">Architectural Focus</div>
+                                    <div class="detail-text">Customer master data management and deduplication processes</div>
+                                </div>
+                                <div class="detail-box metrics-journey">
+                                    <div class="detail-label">Metrics Journey</div>
+                                    <div class="detail-text">Multiple customer records → identity matching → master customer record → single customer view → accurate metrics</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">Q5.2</div>
+                            <div class="question-text">How do you manage customer hierarchies and parent-child relationships?</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-grid">
+                                <div class="detail-box follow-up">
+                                    <div class="detail-label">Follow-up</div>
+                                    <div class="detail-text">How does this impact metrics like customer count and revenue attribution? How do you handle acquisitions and mergers?</div>
+                                </div>
+                                <div class="detail-box probe">
+                                    <div class="detail-label">Probe</div>
+                                    <div class="detail-text">When calculating ARR, how do you handle enterprise customers with multiple subsidiaries?</div>
+                                </div>
+                                <div class="detail-box architectural-focus">
+                                    <div class="detail-label">Architectural Focus</div>
+                                    <div class="detail-text">Hierarchical customer data modeling and revenue attribution</div>
+                                </div>
+                                <div class="detail-box metrics-journey">
+                                    <div class="detail-label">Metrics Journey</div>
+                                    <div class="detail-text">Parent company identification → subsidiary mapping → revenue rollup rules → enterprise-level ARR calculation</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">Q5.3</div>
+                            <div class="question-text">What's your approach to handling customer data changes over time?</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-grid">
+                                <div class="detail-box follow-up">
+                                    <div class="detail-label">Follow-up</div>
+                                    <div class="detail-text">How do you track when a customer changes industry or size? Do you maintain history? How far back?</div>
+                                </div>
+                                <div class="detail-box probe">
+                                    <div class="detail-label">Probe</div>
+                                    <div class="detail-text">How do customer attribute changes affect historical metric analysis and segmentation?</div>
+                                </div>
+                                <div class="detail-box architectural-focus">
+                                    <div class="detail-label">Architectural Focus</div>
+                                    <div class="detail-text">Slowly changing dimension handling for customer data</div>
+                                </div>
+                                <div class="detail-box metrics-journey">
+                                    <div class="detail-label">Metrics Journey</div>
+                                    <div class="detail-text">Customer attribute change → historical preservation → point-in-time accuracy → trend analysis consistency</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div class="question-number">Q5.4</div>
+                            <div class="question-text">How do you handle customer lifecycle states and transitions?</div>
+                        </div>
+                        <div class="question-details">
+                            <div class="detail-grid">
+                                <div class="detail-box follow-up">
+                                    <div class="detail-label">Follow-up</div>
+                                    <div class="detail-text">What states do you track (prospect, trial, active, churned, won-back)? How do these impact metrics?</div>
+                                </div>
+                                <div class="detail-box probe">
+                                    <div class="detail-label">Probe</div>
+                                    <div class="detail-text">How does a customer state change from trial to paying impact your metrics calculations? Which metrics are affected and how quickly?</div>
+                                </div>
+                                <div class="detail-box architectural-focus">
+                                    <div class="detail-label">Architectural Focus</div>
+                                    <div class="detail-text">Customer lifecycle state management and metric impact</div>
+                                </div>
+                                <div class="detail-box metrics-journey">
+                                    <div class="detail-label">Metrics Journey</div>
+                                    <div class="detail-text">Customer state change → state validation → metric calculation updates → downstream impact analysis → business notification</div>
+                

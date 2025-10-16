@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UKG Enterprise Metrics - Data Platform Readiness Assessment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 25%, #334155 50%, #475569 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navigation */
+        .nav {
+            padding: 20px 0;
+            margin-bottom: 40px;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: #60a5fa;
+        }
+
+        .back-link {
+            color: #64748b;
+            text-decoration: none;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-link:hover {
+            color: #94a3b8;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 0 80px;
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(51, 65, 85, 0.6) 100%);
+            border-radius: 24px;
+            margin-bottom: 60px;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            font-weight: 800;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #60a5fa 0%, #a855f7 50%, #f472b6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.25em;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 40px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: 800;
+            color: #60a5fa;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(51, 65, 85, 0.6) 100%);
+            border-radius: 12px;
+            padding: 24px 20px;
+            box-shadow:
+                0 4px 6px -1px rgba(0, 0, 0, 0.3),
+                0 2px 4px -1px rgba(0, 0, 0, 0.2),
+                0 0 0 1px rgba(148, 163, 184, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-4px);
+            box-shadow:
+                0 20px 25px -5px rgba(0, 0, 0, 0.4),
+                0 10px 10px -5px rgba(0, 0, 0, 0.2),
+                0 0 0 1px rgba(59, 130, 246, 0.3);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .metric-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .metric-card h3 {
+            color: #f1f5f9;
+            margin-bottom: 12px;
+            font-size: 1.125em;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .metric-value {
+            font-size: 2.5em;
+            font-weight: 800;
+            background: linear-gradient(135deg, #60a5fa 0%, #a855f7 50%, #f472b6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            line-height: 1;
+            letter-spacing: -0.02em;
+        }
+
+        .metric-label {
+            color: #94a3b8;
+            font-size: 0.75em;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            opacity: 0.9;
+        }
+
+        /* Hierarchy Framework Styles */
+        .hierarchy-container {
+            margin-top: 25px;
+        }
+
+        .persona-section {
+            margin-bottom: 28px;
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.6) 0%, rgba(51, 65, 85, 0.4) 100%);
+            border-radius: 12px;
+            padding: 24px 20px;
+            box-shadow:
+                0 4px 6px -1px rgba(0, 0, 0, 0.2),
+                0 2px 4px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .persona-section:hover {
+            box-shadow:
+                0 8px 25px -8px rgba(0, 0, 0, 0.3),
+                0 0 0 1px rgba(59, 130, 246, 0.2);
+            transform: translateY(-2px);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .persona-header h3 {
+            font-size: 1.25em;
+            font-weight: 600;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #f1f5f9;
+        }
+
+        .business-domains {
+            display: grid;
+            gap: 15px;
+        }
+
+        .business-domain {
+            background: linear-gradient(135deg, rgba(51, 65, 85, 0.6) 0%, rgba(71, 85, 105, 0.4) 100%);
+            border-radius: 8px;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            overflow: hidden;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.2);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .business-domain:hover {
+            box-shadow:
+                0 4px 6px -1px rgba(0, 0, 0, 0.3),
+                0 0 0 1px rgba(59, 130, 246, 0.2);
+            transform: translateY(-1px);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .domain-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 16px;
+            background: rgba(51, 65, 85, 0.3);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+            position: relative;
+        }
+
+        .domain-header:hover {
+            background: rgba(59, 130, 246, 0.1);
+            transform: translateX(4px);
+        }
+
+        .domain-header::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(135deg, #60a5fa, #a855f7);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .domain-header:hover::after {
+            opacity: 1;
+        }
+
+        .domain-icon {
+            font-size: 1.1em;
+            width: 28px;
+            text-align: center;
+            color: #94a3b8;
+        }
+
+        .domain-header h4 {
+            flex: 1;
+            font-size: 1em;
+            color: #f1f5f9;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .expand-icon {
+            font-size: 0.85em;
+            color: #94a3b8;
+            transition: transform 0.3s ease;
+            opacity: 0.7;
+        }
+
+        .domain-header.expanded .expand-icon {
+            transform: rotate(90deg);
+            opacity: 1;
+        }
+
+        .domain-metrics {
+            padding: 16px;
+            background: rgba(30, 41, 59, 0.3);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+
+        .domain-metrics.show {
+            max-height: 400px;
+            padding: 16px;
+        }
+
+        .metric-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .metric-item:last-child {
+            border-bottom: none;
+        }
+
+        .metric-item strong {
+            color: #f1f5f9;
+            font-size: 0.95em;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .metric-description {
+            color: #94a3b8;
+            font-size: 0.85em;
+            line-height: 1.4;
+            opacity: 0.9;
+        }
+
+        .persona-icon {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        /* Modern Button Enhancements */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.875em;
+            font-weight: 500;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            gap: 6px;
+        }
+
+        .btn:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            color: white;
+            box-shadow: 0 2px 4px rgba(59, 130, 246, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(51, 65, 85, 0.8);
+            color: #e2e8f0;
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(71, 85, 105, 0.9);
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            border-color: rgba(148, 163, 184, 0.5);
+        }
+
+        /* Enhanced Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(148, 163, 184, 0.3);
+            border-radius: 50%;
+            border-top-color: #60a5fa;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Typography Enhancements */
+        .text-gradient {
+            background: linear-gradient(135deg, #60a5fa 0%, #a855f7 50%, #f472b6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .text-muted {
+            color: #94a3b8;
+        }
+
+        .text-sm {
+            font-size: 0.875em;
+        }
+
+        .text-xs {
+            font-size: 0.75em;
+        }
+
+        .font-semibold {
+            font-weight: 600;
+        }
+
+        .font-bold {
+            font-weight: 700;
+        }
+
+        .font-extrabold {
+            font-weight: 800;
+        }
+
+        /* Glass morphism effects */
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-dark {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        /* Modern card variations */
+        .card-elevated {
+            box-shadow:
+                0 10px 15px -3px rgba(0, 0, 0, 0.3),
+                0 4px 6px -2px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-interactive {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .card-interactive:hover {
+            transform: translateY(-2px);
+            box-shadow:
+                0 20px 25px -5px rgba(0, 0, 0, 0.4),
+                0 10px 10px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Badge and status indicators */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .badge-success {
+            background: rgba(16, 185, 129, 0.15);
+            color: #4ade80;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .badge-warning {
+            background: rgba(245, 158, 11, 0.15);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .badge-info {
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .badge-error {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        /* Pulse animation for active elements */
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 0 8px rgba(59, 130, 246, 0);
+            }
+        }
+
+        .pulse-active {
+            animation: pulse-glow 2s infinite;
+        }
+
+        /* Smooth scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(30, 41, 59, 0.5);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.3);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.5);
+        }
+
+        /* Selection styling */
+        ::selection {
+            background: rgba(59, 130, 246, 0.3);
+            color: #f1f5f9;
+        }
+
+        /* Modern Button Styles */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.875em;
+            font-weight: 500;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.9);
+            color: #64748b;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Enhanced Typography */
+        .text-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .text-muted {
+            color: #64748b;
+        }
+
+        .text-sm {
+            font-size: 0.875em;
+        }
+
+        .text-lg {
+            font-size: 1.125em;
+        }
+
+        .font-semibold {
+            font-weight: 600;
+        }
+
+        .font-bold {
+            font-weight: 700;
+        }
+
+        /* Enhanced Cards */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Badge Styles */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .badge-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+        }
+
+        .badge-warning {
+            background: rgba(245, 158, 11, 0.1);
+            color: #d97706;
+        }
+
+        .badge-info {
+            background: rgba(102, 126, 234, 0.1);
+            color: #4338ca;
+        }
+
+        /* Notification Styles */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10000;
+            max-width: 400px;
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            animation: slideInRight 0.3s ease-out;
+        }
+
+        .notification-success {
+            background: rgba(16, 185, 129, 0.95);
+            color: white;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .notification-error {
+            background: rgba(239, 68, 68, 0.95);
+            color: white;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .notification-warning {
+            background: rgba(245, 158, 11, 0.95);
+            color: white;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .notification-info {
+            background: rgba(102, 126, 234, 0.95);
+            color: white;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+        }
+
+        .notification-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .notification-message {
+            flex: 1;
+            font-size: 0.875em;
+            font-weight: 500;
+        }
+
+        .notification-close {
+            background: none;
+            border: none;
+            color: currentColor;
+            font-size: 1.2em;
+            cursor: pointer;
+            padding: 0;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.8;
+            transition: opacity 0.2s ease;
+        }
+
+        .notification-close:hover {
+            opacity: 1;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .section {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(51, 65, 85, 0.5) 100%);
+            border-radius: 16px;
+            padding: 28px 32px;
+            margin-bottom: 24px;
+            box-shadow:
+                0 8px 25px -8px rgba(0, 0, 0, 0.4),
+                0 0 0 1px rgba(148, 163, 184, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+            border-radius: 16px 16px 0 0;
+        }
+
+        .section h2 {
+            color: #f1f5f9;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            position: relative;
+            padding-left: 16px;
+        }
+
+        .section h2::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(135deg, #60a5fa, #a855f7);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            color: #94a3b8;
+            font-size: 1.1em;
+            margin-bottom: 40px;
+            text-align: center;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Capabilities Section */
+        .capabilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-bottom: 40px;
+        }
+
+        .capability-card {
+            background: linear-gradient(135deg, rgba(51, 65, 85, 0.6) 0%, rgba(71, 85, 105, 0.4) 100%);
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .capability-card:hover {
+            transform: translateY(-8px);
+            box-shadow:
+                0 20px 25px -5px rgba(0, 0, 0, 0.4),
+                0 0 0 1px rgba(59, 130, 246, 0.3);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .capability-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.5em;
+            color: white;
+        }
+
+        .capability-card h3 {
+            color: #f1f5f9;
+            font-size: 1.25em;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .capability-card p {
+            color: #94a3b8;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* Pathway Selection */
+        .pathways-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin-bottom: 60px;
+        }
+
+        .pathway-card {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(51, 65, 85, 0.6) 100%);
+            border-radius: 20px;
+            padding: 32px;
+            border: 2px solid rgba(148, 163, 184, 0.2);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pathway-card:hover {
+            transform: translateY(-8px);
+            box-shadow:
+                0 25px 50px -12px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(139, 92, 246, 0.3);
+            border-color: rgba(139, 92, 246, 0.4);
+        }
+
+        .pathway-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .pathway-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25em;
+            color: white;
+        }
+
+        .pathway-count {
+            background: rgba(139, 92, 246, 0.2);
+            color: #a855f7;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.875em;
+            font-weight: 600;
+        }
+
+        .pathway-card h3 {
+            color: #f1f5f9;
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .pathway-card p {
+            color: #94a3b8;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .pathway-features {
+            list-style: none;
+            margin-bottom: 24px;
+        }
+
+        .pathway-features li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            color: #cbd5e1;
+            font-size: 0.9em;
+        }
+
+        .pathway-features i {
+            color: #10b981;
+            font-size: 0.8em;
+        }
+
+        .pathway-btn {
+            background: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+            font-size: 0.9em;
+        }
+
+        .pathway-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+        }
+
+        /* Assessment Categories */
+        .assessment-categories {
+            display: grid;
+            gap: 24px;
+        }
+
+        .assessment-category {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.6) 0%, rgba(51, 65, 85, 0.4) 100%);
+            border-radius: 16px;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .assessment-category:hover {
+            box-shadow:
+                0 10px 15px -3px rgba(0, 0, 0, 0.3),
+                0 0 0 1px rgba(59, 130, 246, 0.2);
+            transform: translateY(-2px);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .category-header {
+            background: rgba(51, 65, 85, 0.8);
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .category-header h3 {
+            color: #f1f5f9;
+            font-size: 1.25em;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .category-header i {
+            color: #60a5fa;
+            font-size: 1.1em;
+        }
+
+        .category-status {
+            background: rgba(96, 165, 250, 0.2);
+            color: #93c5fd;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .category-content {
+            padding: 24px;
+        }
+
+        .category-content ul {
+            list-style: none;
+        }
+
+        .category-content li {
+            color: #cbd5e1;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .category-content li:last-child {
+            border-bottom: none;
+        }
+
+        .category-content li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #60a5fa;
+            font-size: 0.8em;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(148, 163, 184, 0.2);
+            margin-top: 60px;
+            color: #94a3b8;
+        }
+
+        .footer p {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="nav">
+            <div class="nav-content">
+                <a href="#" class="back-link">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Home
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#capabilities">Capabilities</a></li>
+                    <li><a href="#assessment">Assessment</a></li>
+                    <li><a href="#pathways">Pathways</a></li>
+                            </ul>
+                    </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>UKG Data Platform Assessment</h1>
+            <p>Comprehensive evaluation of your data infrastructure readiness across architecture, governance, and operational excellence dimensions.</p>
+
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-value">8</span>
+                    <span class="stat-label">Assessment Areas</span>
+                        </div>
+                <div class="stat">
+                    <span class="stat-value">50+</span>
+                    <span class="stat-label">Evaluation Points</span>
+                    </div>
+                <div class="stat">
+                    <span class="stat-value">360°</span>
+                    <span class="stat-label">Platform Coverage</span>
+                        </div>
+                    </div>
+        </section>
+
+        <!-- Core Platform Capabilities -->
+        <section id="capabilities" class="section">
+            <h2>Core Platform Capabilities</h2>
+            <p class="section-subtitle">Advanced AI-driven features that revolutionize enterprise data operations</p>
+
+            <div class="capabilities-grid">
+                <div class="capability-card">
+                    <div class="capability-icon">
+                        <i class="fas fa-robot"></i>
+                </div>
+                    <h3>AI-Powered Automation</h3>
+                    <p>Intelligent agents that understand your data context and business requirements</p>
+            </div>
+
+                <div class="capability-card">
+                    <div class="capability-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3>Zero-Disruption Migration</h3>
+                    <p>Seamless platform transitions with automated testing and validation</p>
+            </div>
+
+                <div class="capability-card">
+                    <div class="capability-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Natural Language Interface</h3>
+                    <p>Conversational data engineering - build pipelines through simple descriptions</p>
+                    </div>
+
+                <div class="capability-card">
+                    <div class="capability-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Rapid Time-to-Value</h3>
+                    <p>Deploy complex data solutions in weeks, not months</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Agent Pathway Selection -->
+        <section id="pathways" class="section">
+            <h2>Choose Your Agent Pathway</h2>
+            <p class="section-subtitle">Select from five specialized agent categories, each designed to solve specific enterprise data challenges</p>
+
+            <div class="pathways-grid">
+                <div class="pathway-card">
+                    <div class="pathway-header">
+                        <div class="pathway-icon">
+                            <i class="fas fa-project-diagram"></i>
+                </div>
+                        <div class="pathway-count">5 Agents</div>
+                </div>
+                    <h3>Enterprise Data Ontology Agents</h3>
+                    <p>Core foundation - Build comprehensive data knowledge graphs and semantic understanding</p>
+                    <ul class="pathway-features">
+                        <li><i class="fas fa-check"></i> Automated data cataloging across HR, Finance, SCM, Sales</li>
+                        <li><i class="fas fa-check"></i> Semantic relationship mapping and business context</li>
+                        <li><i class="fas fa-check"></i> Current vs future state transformation planning</li>
+                    </ul>
+                    <button class="pathway-btn">Explore Agents →</button>
+        </div>
+
+                <div class="pathway-card">
+                    <div class="pathway-header">
+                        <div class="pathway-icon">
+                            <i class="fas fa-database"></i>
+                </div>
+                        <div class="pathway-count">4 Agents</div>
+                </div>
+                    <h3>Data Migration Agents</h3>
+                    <p>Intelligent migration with business context preservation</p>
+                    <ul class="pathway-features">
+                        <li><i class="fas fa-check"></i> Automated SQL dialect transformation</li>
+                        <li><i class="fas fa-check"></i> Cross-platform schema mapping</li>
+                        <li><i class="fas fa-check"></i> Zero-downtime migration strategies</li>
+                    </ul>
+                    <button class="pathway-btn">Explore Agents →</button>
+                </div>
+
+                <div class="pathway-card">
+                    <div class="pathway-header">
+                        <div class="pathway-icon">
+                            <i class="fas fa-cogs"></i>
+                </div>
+                        <div class="pathway-count">4 Agents</div>
+                </div>
+                    <h3>Data Engineering Agents</h3>
+                    <p>Conversational pipeline development and data product assembly</p>
+                    <ul class="pathway-features">
+                        <li><i class="fas fa-check"></i> Natural language pipeline creation</li>
+                        <li><i class="fas fa-check"></i> Self-healing data operations</li>
+                        <li><i class="fas fa-check"></i> Automated quality assurance</li>
+                    </ul>
+                    <button class="pathway-btn">Explore Agents →</button>
+                </div>
+
+                <div class="pathway-card">
+                    <div class="pathway-header">
+                        <div class="pathway-icon">
+                            <i class="fas fa-cloud"></i>
+                </div>
+                        <div class="pathway-count">3 Agents</div>
+                    </div>
+                    <h3>Platform Modernization Agents</h3>
+                    <p>Legacy infrastructure transformation to cloud-native architectures</p>
+                    <ul class="pathway-features">
+                        <li><i class="fas fa-check"></i> Technology stack modernization</li>
+                        <li><i class="fas fa-check"></i> Cloud architecture design</li>
+                        <li><i class="fas fa-check"></i> Security & compliance automation</li>
+                    </ul>
+                    <button class="pathway-btn">Explore Agents →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comprehensive Assessment Framework -->
+        <section id="assessment" class="section">
+            <h2>Comprehensive Assessment Framework</h2>
+            <p class="section-subtitle">Complete evaluation across 8 critical data platform dimensions</p>
+
+            <div class="assessment-categories">
+                <!-- Category 1: Logical Architecture -->
+                <div class="assessment-category">
+                    <div class="category-header">
+                        <h3><i class="fas fa-sitemap"></i> Logical Architecture & Design</h3>
+                        <span class="category-status">Core Foundation</span>
+            </div>
+                    <div class="category-content">
+                        <ul>
+                            <li>Current state architecture walkthrough</li>
+                            <li>Data architecture principles and standards</li>
+                            <li>Architectural layers (raw, staging, curated, semantic)</li>
+                            <li>Cross-functional data requirements handling</li>
+                            <li>Architecture documentation currency</li>
+                            <li>Golden paths and standard patterns</li>
+                </ul>
+            </div>
+            </div>
+
+                <!-- Category 2: Data Sources -->
+                <div class="assessment-category">
+                    <div class="category-header">
+                        <h3><i class="fas fa-database"></i> Critical Data Sources Management</h3>
+                        <span class="category-status">Data Ingestion</span>
+                    </div>
+                    <div class="category-content">
+                        <ul>
+                            <li>Source system inventory (CRM, billing, product, support)</li>
+                            <li>SLA tracking and management with source systems</li>
+                            <li>Source system reliability impact on metrics</li>
+                            <li>Data object extraction and metric enablement</li>
+                            <li>Schema change and downtime handling</li>
+                </ul>
+            </div>
+        </div>
+
+                <!-- Category 3: Data Ingestion -->
+                <div class="assessment-category">
+                    <div class="category-header">
+                        <h3><i class="fas fa-upload"></i> Data Ingestion & Processing</h3>
+                        <span class="category-status">Pipeline Operations</span>
+                    </div>
+                    <div class="category-content">
+                        <ul>
+                            <li>ETL/ELT pipeline architecture</li>
+                            <li>Error handling and failure recovery</li>
+                            <li>Data quality validation and monitoring</li>
+                            <li>Real-time vs batch processing strategies</li>
+                            <li>Automated testing and deployment</li>
+                        </ul>
+            </div>
+                    </div>
+                    
+                <!-- Category 4: Data Storage -->
+                <div class="assessment-category">
+                    <div class="category-header">
+                        <h3><i class="fas fa-server"></i> Data Storage & Organization</h3>
+                        <span class="category-status">Data Architecture</span>
+                    </div>
+                    <div class="category-content">
+                        <ul>
+                            <li>Warehouse/lake architecture design</li>
+                            <li>Data modeling and partitioning strategies</li>
+                            <li>Performance optimization techniques</li>
+                            <li>Storage cost management</li>
+                            <li>Scalability planning</li>
+                        </ul>
+                </div>
+            </div>
+
+                <!-- Category 5: Data Products -->
+                <div class="assessment-category">
+                    <div class="category-header">
+                        <h3><i class="fas fa-cube"></i> Data Products & Business Views</h3>
+                        <span class="category-status">Business Enablement</span>
+                    </div>
+                    <div class="category-content">
+                        <ul>
+                            <li>Standardized data product definitions</li>
+                            <li>Business view creation and maintenance</li>
+                            <li>Data lineage and traceability</li>
+                            <li>Self-service data discovery</li>
+                            <li>Automated quality validation</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Category 6: Metrics Calculation -->
+                <div class="assessment-category">
+                    <div class="category-header">
+                        <h3><i class="fas fa-chart-line"></i> Metrics Calculation & KPIs</h3>
+                        <span class="category-status">Business Intelligence</span>
+                    </div>
+                    <div class="category-content">
+                        <ul>
+                            <li>SaaS metric calculation logic</li>
+                            <li>Business rule implementation</li>
+                            <li>Metric accuracy validation</li>
+                            <li>Cross-team metric consistency</li>
+                            <li>Automated metric refresh</li>
+                        </ul>
+            </div>
+        </div>
+
+                <!-- Category 7: Consumption & Analytics -->
+                <div class="assessment-category">
+                    <div class="category-header">
+                        <h3><i class="fas fa-chart-bar"></i> Consumption & Analytics</h3>
+                        <span class="category-status">User Experience</span>
+                </div>
+                    <div class="category-content">
+                        <ul>
+                            <li>Dashboard and reporting capabilities</li>
+                            <li>Self-service analytics enablement</li>
+                            <li>Data visualization standards</li>
+                            <li>Performance and usability metrics</li>
+                            <li>User adoption and satisfaction</li>
+                    </ul>
+                </div>
+            </div>
+
+                <!-- Category 8: Governance & Operations -->
+                <div class="assessment-category">
+                    <div class="category-header">
+                        <h3><i class="fas fa-shield-alt"></i> Governance & Operations</h3>
+                        <span class="category-status">Platform Management</span>
+                    </div>
+                    <div class="category-content">
+                        <ul>
+                            <li>Data governance policies and procedures</li>
+                            <li>Security and compliance automation</li>
+                            <li>Change management processes</li>
+                            <li>Incident response and monitoring</li>
+                            <li>Platform performance optimization</li>
+                        </ul>
+                    </div>
+                    </div>
+                </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2025 UKG Data Platform Assessment. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add some interactive animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Fade in sections on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all sections
+            document.querySelectorAll('section').forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
